@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UI/UX Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Poppins:wght@500;600;700;800&display=swap">
+<style>
+/* VOICE: a friendly studio workbook, the instructor's slide deck turned into a site you work through.
+   IDEA: the deck's grey paper with crayon-blue scribbles and black line-art characters.
+   PICTURE: the deck's own illustrations and photos, plus live mechanisms (doors, honeycomb, request flow).
+   COLOUR and TYPE: paper grey, ink black, crayon blue #8DB9E9, signal blue accent; Poppins + Anton, Cairo + IBM Plex Sans Arabic.
+   LAYOUT: course home + one page per part (hash routed), chapter rail, quiz at the end of each part. Arabic RTL and English LTR. */
+:root{
+  --bg:#F1F1F1;--surface:#FFFFFF;--paper:#F1F1F1;--sunk:#E7E8EB;--ink:#141414;--muted:#5B616C;--line:#D9DBE0;
+  --scrib:#8DB9E9;--accent:#3553E8;--accent-dark:#1F37B8;--accent-ink:#FFFFFF;--accent-soft:#E3E8FF;
+  --purple:#5A3BD9;--pink:#E5236E;--teal:#3FAE94;--gold:#A86A0C;--gold-soft:#FBF0DA;
+  --good:#1D7F45;--good-soft:#DFF3E6;--bad:#C8322F;--bad-soft:#FBE4E2;
+  --font-display:"Cairo","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --font-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  --font-en:"Poppins","Segoe UI",Arial,sans-serif;
+  --font-poster:"Anton","Arial Narrow",Impact,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:14px;color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111317;--surface:#1A1D23;--sunk:#23272F;--ink:#EDEEF1;--muted:#A6ACB8;--line:#2F343D;
+  --scrib:#5F8FC9;--accent:#8FA2FF;--accent-dark:#B9C5FF;--accent-ink:#0E1430;--accent-soft:#232A4A;
+  --purple:#B3A2FF;--pink:#FF7AA8;--teal:#6FD8BD;--gold:#E8B455;--gold-soft:#2E2715;
+  --good:#79D49A;--good-soft:#16301F;--bad:#FF8A85;--bad-soft:#3A1A19;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111317;--surface:#1A1D23;--sunk:#23272F;--ink:#EDEEF1;--muted:#A6ACB8;--line:#2F343D;
+  --scrib:#5F8FC9;--accent:#8FA2FF;--accent-dark:#B9C5FF;--accent-ink:#0E1430;--accent-soft:#232A4A;
+  --purple:#B3A2FF;--pink:#FF7AA8;--teal:#6FD8BD;--gold:#E8B455;--gold-soft:#2E2715;
+  --good:#79D49A;--good-soft:#16301F;--bad:#FF8A85;--bad-soft:#3A1A19;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--font-body);overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}
+.en,.lat{font-family:var(--font-en);direction:ltr;unicode-bidi:isolate}
+#root[data-lang="ar"] [data-l="en"],#root[data-lang="en"] [data-l="ar"]{display:none!important}
+#root[data-lang="en"]{font-family:var(--font-en)}
+.wrap{padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.art{background:#F1F1F1;border-radius:var(--r);overflow:hidden;display:grid;place-items:center}
+.art img,.ph img{display:block;width:100%;height:auto}
+img{max-width:100%}
+
+/* topbar */
+.topbar{background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.topbar-in{max-width:1220px;margin:0 auto;padding-block:10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);direction:ltr}
+.brand b{font-family:var(--font-poster);font-weight:400;font-size:1.45rem;position:relative;padding:0 6px}
+.brand b svg{position:absolute;inset:-8px -6px;width:calc(100% + 12px);height:calc(100% + 16px);z-index:0}
+.brand b span{position:relative}
+.brand small{font:600 .78rem var(--font-en);color:var(--muted)}
+.mini{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-size:.86rem;color:var(--muted)}
+.bar{height:8px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .4s}
+.mini .bar{width:110px}
+.lang-btn{font:600 .9rem var(--font-body);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 16px;cursor:pointer;min-height:40px}
+
+/* layout */
+.app{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;padding-block:24px 80px}
+.rail{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}
+.rail h2{font-size:.9rem;color:var(--muted);margin:10px 0 6px}
+.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.rail a,.rail .lock{display:grid;grid-template-columns:26px 1fr 16px;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:.93rem;line-height:1.5}
+.rail a:hover{background:var(--sunk)}
+.rail a.on{background:var(--accent-soft)}
+.rail .n{font:500 .78rem var(--font-mono);color:var(--muted);text-align:center}
+.rail .ok{color:var(--good);visibility:hidden}
+.rail a.done .ok{visibility:visible}
+.rail .lock{color:var(--muted);cursor:default}
+.rail .final-link{border:1px dashed var(--gold);margin-top:6px}
+main{min-width:0}
+.view{display:flex;flex-direction:column;gap:24px}
+.view[hidden]{display:none}
+
+/* cover */
+.cover{position:relative;background:var(--paper);border-radius:22px;padding:clamp(24px,5vw,56px);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;min-height:360px;color:#141414}
+.cover .loops{position:absolute;pointer-events:none}
+.cover h1{font-family:var(--font-en);font-weight:600;font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;direction:ltr;text-align:center;letter-spacing:-.01em}
+.cover h1 .big{display:block;font-weight:800;font-size:1.35em;position:relative}
+.cover .pill{display:block;width:max-content;margin:14px auto 0;background:#8DB9E9;color:#0F2550;font:700 1rem var(--font-en);padding:4px 16px;border-radius:6px;direction:ltr}
+.cover .sub{text-align:center;color:#3E434C;margin-top:12px;font-weight:600}
+.cover .art{background:transparent}
+.zig{position:absolute;bottom:14px;inset-inline-start:24px;width:160px;height:28px}
+.progress-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.progress-card .num{font:700 2rem var(--font-en);font-variant-numeric:tabular-nums}
+.progress-card small{color:var(--muted)}
+
+/* part head */
+.phead{position:relative;background:var(--paper);color:#141414;border-radius:22px;padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:center;overflow:hidden}
+.phead .kick{font:600 .82rem var(--font-en);color:#3553E8;direction:ltr;text-align:start}
+#root[data-lang="ar"] .phead .kick{text-align:right}
+.phead .ttl{font-family:var(--font-en);font-weight:700;font-size:clamp(1.8rem,4.6vw,3rem);line-height:1.08;direction:ltr;margin-top:6px}
+#root[data-lang="ar"] .phead .ttl{text-align:right}
+.phead .ttl em{font-style:normal;color:#3553E8}
+.phead h2{font-size:clamp(1.25rem,2.8vw,1.6rem);margin-top:6px;color:#1F1F1F}
+.phead p{color:#3E434C;margin-top:8px;max-width:60ch}
+.goals{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.goals li{font-size:.84rem;background:#fff;border:1px solid #D9DBE0;border-radius:99px;padding:2px 12px;color:#141414}
+.phead .art{background:transparent;max-width:300px;justify-self:center}
+
+/* blocks */
+.sec{display:flex;flex-direction:column;gap:14px}
+.sec>h3{font-size:clamp(1.2rem,2.4vw,1.45rem);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sec>h3 .en{font-size:.8em;color:var(--muted);font-weight:600}
+.lead{font-size:1.05rem;max-width:70ch}
+.prose{display:flex;flex-direction:column;gap:10px;max-width:72ch}
+.prose ul,.prose ol{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:4px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.card h4{font-size:1.08rem}
+.card .tag{font:600 .78rem var(--font-en);color:var(--accent);direction:ltr;text-align:start}
+.card.ui{border-top:4px solid var(--teal)} .card.ux{border-top:4px solid var(--pink)}
+.card ul{margin:0;padding-inline-start:20px}
+.tip{background:var(--accent-soft);border-radius:var(--r);padding:14px 18px;display:flex;flex-direction:column;gap:4px;max-width:76ch}
+.tip b{color:var(--accent-dark)}
+.example{background:var(--gold-soft);border-radius:var(--r);padding:14px 18px;display:flex;flex-direction:column;gap:4px;max-width:76ch}
+.example b{color:var(--gold)}
+.ltr-box{direction:ltr;text-align:left;font-family:var(--font-en);font-size:.95rem;color:var(--muted);border-inline-start:3px solid var(--line);padding-inline-start:12px}
+figure.fig{margin:0;display:flex;flex-direction:column;gap:8px}
+figure.fig figcaption{font-size:.88rem;color:var(--muted)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.gal .art{aspect-ratio:16/10}
+.gal .art img{height:100%;object-fit:cover}
+table.t{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--surface)}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top}
+table.t th{background:var(--sunk)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+
+/* tools + games */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px}
+.tool h4{font-size:1.1rem}
+.tool .hint{color:var(--muted);font-size:.92rem}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:600 .95rem var(--font-body);border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--accent);color:var(--accent-ink);min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:default}
+.verdict{font-weight:700;padding:10px 14px;border-radius:10px}
+.verdict.good{background:var(--good-soft);color:var(--good)} .verdict.bad{background:var(--bad-soft);color:var(--bad)} .verdict.mid{background:var(--gold-soft);color:var(--gold)}
+.sort{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.sitem{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 8px 6px 12px;background:var(--bg)}
+.sitem span{flex:1;font-weight:600;font-size:.93rem}
+.sitem button{font:700 .8rem var(--font-en);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;min-width:44px;min-height:36px;cursor:pointer}
+.sitem button.on[data-v="ui"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.sitem button.on[data-v="ux"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.sitem.right{border-color:var(--good);background:var(--good-soft)} .sitem.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.poll{display:flex;flex-wrap:wrap;gap:8px}
+.poll button{font:600 .95rem var(--font-body);border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:9px 16px;cursor:pointer;min-height:44px}
+.poll button.on{border-color:var(--accent);background:var(--accent-soft)}
+.pres{display:flex;flex-direction:column;gap:6px;background:var(--sunk);border-radius:10px;padding:10px 12px;font-size:.9rem}
+.pres .rh{display:flex;justify-content:space-between;color:var(--muted);font-weight:600}
+.rrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 44px;gap:10px;align-items:center}
+.rrow.me{font-weight:700}
+.rbar{height:10px;background:var(--surface);border-radius:99px;overflow:hidden}
+.rbar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.rrow .pc{font-family:var(--font-en);text-align:end;font-variant-numeric:tabular-nums}
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.prod{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.prod .ph{background:#fff;aspect-ratio:4/3;display:grid;place-items:center;padding:10px}
+.prod .ph img{max-height:100%;width:auto;max-width:100%;object-fit:contain}
+.prod .body{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod .q{font-weight:700}
+.prod .ans{font-size:.93rem;border-radius:10px;padding:8px 10px}
+.prod .ans.good{background:var(--good-soft)} .prod .ans.bad{background:var(--bad-soft)} .prod .ans.mid{background:var(--gold-soft)}
+.prod .cnt{font-size:.82rem;color:var(--muted)}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.door{background:var(--sunk);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.door svg{width:100%;max-width:130px;height:auto}
+.door select,.fld select,.fld input:not([type=radio]):not([type=checkbox]):not([type=file]),.fld textarea,.cs select{font:500 1rem var(--font-body);border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:9px 12px;min-height:44px;width:100%}
+.door.right{background:var(--good-soft)} .door.wrong{background:var(--bad-soft)}
+.door .msg{font-size:.86rem;text-align:center;min-height:1.5em}
+.hc-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.hc svg{width:100%;max-width:420px;height:auto;display:block;margin:auto}
+.hc .hx{cursor:pointer}
+.hc .hx path{stroke:var(--surface);stroke-width:4;transition:transform .2s}
+.hc .hx.on path{stroke:var(--ink);stroke-width:4}
+.hc .hx text{font:700 15px var(--font-en);fill:#fff;pointer-events:none}
+.hc-info{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.hc-info .en{font-weight:700;font-size:1.4rem}
+.rate{display:flex;flex-direction:column;gap:8px}
+.rrng{display:grid;grid-template-columns:110px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:.92rem}
+.rrng b{font-family:var(--font-en);text-align:center}
+.rrng input{width:100%;accent-color:var(--accent);min-height:30px}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;direction:ltr}
+.node{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--sunk);border:2px solid transparent;border-radius:14px;padding:12px 10px;width:118px;text-align:center;font:600 .85rem var(--font-en);transition:all .25s}
+.node svg{width:48px;height:48px}
+.node.on{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-3px)}
+.arrow{font-size:1.4rem;color:var(--muted)}
+.arrow.on{color:var(--accent)}
+.flow-cap{background:var(--sunk);border-radius:10px;padding:10px 14px;min-height:3.2em}
+.cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.cs-list{display:flex;flex-direction:column;gap:6px}
+.cs-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px 6px 12px;font-weight:600;font-size:.93rem}
+.cs-groups{display:flex;flex-direction:column;gap:8px}
+.cs-g{background:var(--sunk);border-radius:12px;padding:10px 12px}
+.cs-g b{display:block;margin-bottom:4px}
+.cs-g span{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:1px 10px;margin:2px;font-size:.85rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:600 .92rem var(--font-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:7px 14px;cursor:pointer;min-height:40px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.order{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:o}
+.order li{counter-increment:o;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px 6px 12px;font-weight:600}
+.order li::before{content:counter(o);font:600 .8rem var(--font-mono);width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.order li span{flex:1}
+.order button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;width:40px;height:36px;cursor:pointer;font-size:1rem}
+.order.right li{border-color:var(--good);background:var(--good-soft)}
+.gl-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gl-top input{flex:1 1 220px;font:500 1rem var(--font-body);border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:10px 12px;min-height:44px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.term .en{font-weight:700;color:var(--purple);font-size:1.02rem}
+.term p{font-size:.94rem}
+.term label{display:flex;gap:6px;align-items:center;font-size:.82rem;color:var(--muted);cursor:pointer;margin-top:auto}
+.term label input{accent-color:var(--good)}
+.term.known{border-color:var(--good)}
+.flash{background:var(--paper);color:#141414;border-radius:18px;min-height:200px;display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;border:2px dashed #8DB9E9}
+.flash .en{font-size:clamp(1.4rem,4vw,2.2rem);font-weight:700}
+.flowmap{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:var(--paper);border-radius:16px;padding:18px;color:#141414;direction:inherit}
+.fm{background:#fff;border:2px solid #141414;border-radius:10px;padding:8px 12px;font-weight:600;max-width:200px;text-align:center}
+.fm.term-end{border-radius:99px;background:#8DB9E9;border-color:#8DB9E9}
+.fm-ar{color:#3553E8;font-weight:700}
+.steps{display:flex;flex-direction:column;gap:6px}
+.step{display:grid;grid-template-columns:30px minmax(0,1fr) 44px;gap:8px;align-items:center}
+.step .i{font:600 .85rem var(--font-mono);color:var(--muted);text-align:center}
+.step button{border:1px solid var(--line);background:var(--surface);color:var(--bad);border-radius:8px;height:44px;cursor:pointer}
+
+/* forms */
+.formbox{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld>label,.fld>.lbl{font-size:.9rem;font-weight:700}
+.fld textarea{min-height:84px;resize:vertical;line-height:1.7}
+.fld.wide{grid-column:1/-1}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.groups label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;background:var(--bg)}
+.groups input{margin-top:7px;accent-color:var(--accent)}
+.groups label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.groups b{font:800 1.3rem var(--font-en);color:var(--accent);display:block;line-height:1.2}
+.groups small{font-size:.86rem}
+.privacy{font-size:.86rem;color:var(--accent-dark);background:var(--accent-soft);border-radius:8px;padding:6px 10px;width:max-content;max-width:100%}
+.form-msg{font-weight:600;font-size:.93rem}
+.form-msg.ok{color:var(--good)} .form-msg.err{color:var(--bad)}
+.admin{border:2px dashed var(--gold);border-radius:18px;padding:18px;background:var(--surface);display:flex;flex-direction:column;gap:12px}
+.admin .badge{font-size:.78rem;font-weight:700;background:var(--gold-soft);color:var(--gold);border-radius:99px;padding:2px 10px;width:max-content}
+.gcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gcol{background:var(--sunk);border-radius:12px;padding:10px 12px}
+.gcol b{font:800 1.1rem var(--font-en);color:var(--accent)}
+.gcol ul{margin:6px 0 0;padding-inline-start:18px;font-size:.92rem}
+.hw-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.hw{background:var(--sunk);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.hw img{border-radius:8px;max-height:220px;object-fit:contain;background:#fff}
+
+/* instructor */
+.inst{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;background:var(--paper);color:#141414;border-radius:22px;padding:clamp(20px,4vw,36px);position:relative;overflow:hidden}
+.hello{font-family:var(--font-poster);font-weight:400;font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.08;color:#2348C9;direction:ltr;text-align:left}
+.roles{list-style:none;margin:10px 0 0;padding:0;direction:ltr;text-align:left;font:600 .95rem var(--font-en);display:flex;flex-direction:column;gap:4px}
+.roles li::before{content:"• "}
+.inst .logo{background:#fff;border-radius:8px;padding:6px 10px;width:max-content;margin-top:12px}
+.inst .logo img{height:40px;width:auto;display:block}
+.inst .frame{border:2px solid #141414;border-radius:18px;background:#fff;padding:10px;max-width:300px;justify-self:center;box-shadow:6px 6px 0 #8DB9E9}
+
+/* roadmap */
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lvl{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.lvl .ln{font:800 2.2rem var(--font-poster);color:var(--accent);line-height:1}
+.lvl.soon{opacity:.75;border-style:dashed}
+.lvl ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.lvl li a,.lvl li span{display:block;padding:6px 10px;border-radius:8px;background:var(--sunk);font-size:.9rem;text-decoration:none;color:var(--ink)}
+.lvl li a{background:var(--accent-soft)}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;transition:transform .2s}
+.pcard:hover{transform:translateY(-2px);border-color:var(--accent)}
+.pcard .pn{font:600 .78rem var(--font-mono);color:var(--muted)}
+.pcard b{font-size:1.05rem;line-height:1.5}
+.pcard .st{font-size:.82rem;color:var(--muted)}
+.pcard.done{border-color:var(--good)} .pcard.done .st{color:var(--good);font-weight:700}
+
+/* quiz */
+.quiz,.ask,.final{background:var(--surface);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:14px}
+.quiz{border:2px solid var(--accent)}
+.ask{border:1px solid var(--line)}
+.final{border:2px solid var(--gold)}
+.sec-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec-title h3{font-size:1.25rem}
+.sec-title .meta{font-size:.86rem;color:var(--muted)}
+.q{display:flex;flex-direction:column;gap:8px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.qt{font-weight:700}
+.qn{font-family:var(--font-mono);color:var(--accent);margin-inline-end:6px}
+.qtype{font-size:.8rem;color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts.tf{flex-direction:row;flex-wrap:wrap}
+.opts label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}
+.opts input{margin-top:7px;accent-color:var(--accent);flex:none}
+.opts label:has(input:checked){border-color:var(--accent)}
+.opts label.right{background:var(--good-soft);border-color:var(--good)}
+.opts label.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.why{font-size:.92rem;color:var(--muted);padding-inline-start:12px;border-inline-start:3px solid var(--line)}
+.score{font-weight:700} .score.pass{color:var(--good)} .score.fail{color:var(--bad)}
+.cert{border:1px solid var(--gold);background:var(--gold-soft);border-radius:var(--r);padding:20px;text-align:center}
+.cert h3{font-size:1.4rem}
+.warnb{background:var(--bad-soft);border-radius:var(--r);padding:14px 18px}
+.my-qs{display:flex;flex-direction:column;gap:6px}
+.mq{background:var(--sunk);border-radius:10px;padding:8px 12px;font-size:.93rem}
+.mq small{color:var(--muted);display:block}
+.ask-admin .aq{background:var(--gold-soft);border-radius:10px;padding:8px 12px}
+.ask-admin .aq small{color:var(--muted);margin-inline-start:8px}
+.nextp{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.thanks{background:var(--paper);color:#141414;border-radius:22px;padding:28px;text-align:center;font:800 clamp(2rem,6vw,3.4rem)/1.05 var(--font-en)}
+footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:.86rem}
+footer div{max-width:1220px;margin:0 auto}
+
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:0}
+  .rail{position:sticky;top:0;z-index:5;max-height:none;background:var(--bg);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);overflow-x:auto}
+  .rail h2,.rail .lock,.rail .lvl-h{display:none}
+  .rail ol{flex-direction:row;gap:6px;width:max-content}
+  .rail nav{display:flex;gap:6px;width:max-content}
+  .rail a{grid-template-columns:auto auto;padding:5px 12px;border:1px solid var(--line);border-radius:99px;white-space:nowrap;font-size:.85rem}
+  .rail a .long{display:none}
+  .rail a .ok{display:none}
+  .rail a.done{border-color:var(--good)}
+  .rail .final-link{margin-top:0}
+}
+@media (min-width:901px){.rail a .short{display:none}}
+@media (max-width:700px){
+  .cover,.phead,.inst,.hc-wrap,.cs,.two{grid-template-columns:minmax(0,1fr)}
+  .phead .art{max-width:220px}
+  .cover .loops{display:none}
+  .levels,.gcols{grid-template-columns:minmax(0,1fr)}
+  .doors{grid-template-columns:minmax(0,1fr)}
+  .door{flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .door svg{max-width:80px}
+  .mini .bar{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="scrib" viewBox="0 0 200 160"><path d="M38 120C8 92 18 36 70 22s104 14 96 62-62 64-104 46S30 52 78 40s80 10 70 46-56 40-74 20 6-52 40-44 38 30 18 42" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/></symbol>
+    <symbol id="loops" viewBox="0 0 300 80"><path d="M10 60c10-40 40-40 36-12s-30 22-14-8 46-30 44 4-28 30-10 2 46-28 46 6-24 26-8 0 44-26 44 8-22 24-6-2 42-24 42 10" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></symbol>
+    <symbol id="zig" viewBox="0 0 160 28"><path d="M4 20l8-12 8 12 8-12 8 12 8-12 8 12M90 8l8 14 8-14 8 14 8-14 8 14 8-14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+<div id="root" data-lang="ar" dir="rtl" lang="ar">
+
+<header class="topbar wrap">
+  <div class="topbar-in">
+    <a class="brand" href="#home"><b><svg aria-hidden="true" style="color:var(--scrib)"><use href="#scrib"/></svg><span>UI/UX</span></b><small>Level 1 · Session 1</small></a>
+    <div class="mini"><span><span data-l="ar">تقدّمك</span><span data-l="en">Progress</span> <b id="pDoneMini" class="lat">0</b>/<span class="lat" id="pTotMini">7</span></span><div class="bar"><i id="pBarMini"></i></div></div>
+    <button type="button" class="lang-btn" id="langBtn">English</button>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="app">
+  <aside class="rail" aria-label="Course map">
+    <nav>
+      <h2><span data-l="ar">الكورس</span><span data-l="en">Course</span></h2>
+      <ol id="railList">
+        <li><a href="#home" data-v="home"><span class="n">⌂</span><span><span data-l="ar">الرئيسية</span><span data-l="en">Home</span></span><span class="ok">✓</span></a></li>
+      </ol>
+      <h2 class="lvl-h">Level 1 · Session 1</h2>
+      <ol id="railParts"></ol>
+      <ol><li><a href="#final" data-v="final" class="final-link"><span class="n">★</span><span><span data-l="ar">اختبار السيشن</span><span data-l="en">Session exam</span></span><span class="ok">✓</span></a></li></ol>
+      <h2 class="lvl-h">Level 2 · Level 3</h2>
+      <ol><li><span class="lock"><span class="n">🔒</span><span><span data-l="ar">قريبًا</span><span data-l="en">Coming soon</span></span><span></span></span></li></ol>
+    </nav>
+  </aside>
+
+<main id="main">
+
+<!-- ================= HOME ================= -->
+<section class="view" data-view="home" data-title-ar="كورس UI/UX" data-title-en="UI/UX Course">
+  <div class="cover">
+    <svg class="loops" style="top:-10px;inset-inline-end:-20px;width:300px;height:80px;color:#8DB9E9" aria-hidden="true"><use href="#loops"/></svg>
+    <svg class="loops" style="bottom:-20px;inset-inline-start:30%;width:260px;height:70px;color:#8DB9E9;opacity:.7" aria-hidden="true"><use href="#loops"/></svg>
+    <div>
+      <h1>introduction<span class="big">“UI/UX”</span></h1>
+      <span class="pill">SESSION #1</span>
+      <p class="sub"><span data-l="ar">الليفل الأول · السيشن الأولى: يعني إيه UI و UX، وإزاي بنفكر زي المصمم</span><span data-l="en">Level 1 · Session 1: what UI and UX mean, and how designers think</span></p>
+    </div>
+    <div class="progress-card">
+      <small><span data-l="ar">اللي خلّصته من السيشن</span><span data-l="en">Session progress</span></small>
+      <div><span class="num" id="pDone">0</span> <span class="lat">/ <span id="pTot">7</span></span></div>
+      <div class="bar"><i id="pBar"></i></div>
+      <small><span data-l="ar">كل جزء بيتحسب لما تنجح في اختباره (60٪)، وجزء «وقت الابتكار» لما تسلّم المهمة.</span><span data-l="en">A part counts once you pass its quiz (60%); "Innovation time" counts when you hand in the task.</span></small>
+      <a class="btn" id="resumeBtn" href="#s1-uiux"><span data-l="ar">كمّل من هنا</span><span data-l="en">Continue</span></a>
+    </div>
+    <svg class="zig" style="color:#8DB9E9" aria-hidden="true"><use href="#zig"/></svg>
+  </div>
+
+  <div class="inst">
+    <div>
+      <div class="hello">HELLO, I’M<br>ENG / ESLAM EL-SAYED!</div>
+      <ul class="roles">
+        <li>Software Engineer</li>
+        <li>Front-End Developer – Route Academy</li>
+        <li>Full-Stack Developer – ITI</li>
+        <li>Software Instructor – Albyan Institute</li>
+      </ul>
+      <div class="logo"><img src="img/albyan.webp" alt="Albyan Institute"></div>
+      <p style="margin-top:12px"><span data-l="ar">عندك سؤال؟ في آخر كل جزء فيه صندوق «اسأل المحاضر»، والسؤال بيوصلّي أنا بس.</span><span data-l="en">Got a question? Every part ends with an "Ask the instructor" box, and only I see your question.</span></p>
+    </div>
+    <div class="frame"><img src="img/coder.webp" alt="" style="display:block;width:100%;height:auto;border-radius:10px"></div>
+  </div>
+
+  <div class="sec" id="origin">
+    <h3><span data-l="ar">من أين تأتي الفكرة الإبداعية؟ نبدأ بالتعارف</span><span data-l="en">Where creative ideas come from: let's meet</span> <span class="en">Origin of the creative idea</span></h3>
+    <div class="two">
+      <div class="card"><h4><span data-l="ar">النشاط الأول</span><span data-l="en">Activity 1</span></h4><p><span data-l="ar">كل عضو في الفريق يعرّف بنفسه: يذكر الكلية اللي درس فيها، هواياته، ومعرفته بالمجال.</span><span data-l="en">Each team member introduces themselves: the college they studied at, their hobbies, and what they know about the field.</span></p></div>
+      <div class="card"><h4><span data-l="ar">النشاط الثاني</span><span data-l="en">Activity 2</span></h4><p><span data-l="ar">نقسّم الفريق لمجموعات حسب مستوى الخبرة: A و B و C. اختار فئتك في الفورم تحت.</span><span data-l="en">We split the team into groups by experience level: A, B and C. Pick yours in the form below.</span></p></div>
+    </div>
+    <form class="formbox" id="introForm" novalidate>
+      <div class="btns"><h3 style="font-size:1.2rem"><span data-l="ar">كارت التعارف</span><span data-l="en">Introduction card</span></h3><span class="privacy">🔒 <span data-l="ar">بيوصل للمحاضر بس</span><span data-l="en">Only your instructor sees it</span></span><small id="introMode" style="color:var(--muted)"></small></div>
+      <div class="form-grid">
+        <div class="fld"><label for="in-name"><span data-l="ar">اسمك</span><span data-l="en">Your name</span></label><input type="text" id="in-name" maxlength="80" autocomplete="name"></div>
+        <div class="fld"><label for="in-college"><span data-l="ar">الكلية اللي درست فيها</span><span data-l="en">College you studied at</span></label><input type="text" id="in-college" maxlength="120"></div>
+        <div class="fld wide"><label for="in-hobbies"><span data-l="ar">هواياتك</span><span data-l="en">Your hobbies</span></label><input type="text" id="in-hobbies" maxlength="200"></div>
+        <div class="fld wide"><label for="in-know"><span data-l="ar">معرفتك بالمجال (لو مفيش، اكتب «لسه ببدأ»)</span><span data-l="en">What you know about the field (if nothing, write "just starting")</span></label><textarea id="in-know" maxlength="800"></textarea></div>
+        <div class="fld wide"><span class="lbl"><span data-l="ar">فئتك (النشاط الثاني)</span><span data-l="en">Your group (activity 2)</span></span>
+          <div class="groups">
+            <label><input type="radio" name="grp" value="A"><span><b>A</b><small><span data-l="ar">عندي معرفة سابقة بالمجال سواء تقنية أو إبداعية، ومعايا مهارات تطوير.</span><span data-l="en">Prior knowledge of the field, technical or creative, plus development skills.</span></small></span></label>
+            <label><input type="radio" name="grp" value="B"><span><b>B</b><small><span data-l="ar">عندي معرفة بسيطة بالمجال وبنتمي للمجالات الإبداعية أو الفنية.</span><span data-l="en">Some knowledge of the field, from a creative or artistic background.</span></small></span></label>
+            <label><input type="radio" name="grp" value="C"><span><b>C</b><small><span data-l="ar">معنديش خبرة كبيرة، وبداية معرفتي بالمجال هتكون من الكورس.</span><span data-l="en">Little experience; this course is where I start.</span></small></span></label>
+          </div>
+        </div>
+      </div>
+      <div class="btns"><button type="submit" class="btn" id="introSave"></button><span class="form-msg" id="introMsg" aria-live="polite"></span></div>
+    </form>
+    <div class="admin" id="adminPanel" hidden>
+      <span class="badge"><span data-l="ar">لوحة المحاضر · بتظهرلك انت بس</span><span data-l="en">Instructor panel · visible to you only</span></span>
+      <h3 style="font-size:1.15rem"><span data-l="ar">المجموعات</span><span data-l="en">Groups</span> (<span id="adminCount" class="lat">0</span>)</h3>
+      <div class="gcols" id="gcols"></div>
+      <div class="tbl"><table class="t"><thead><tr><th><span data-l="ar">الاسم</span><span data-l="en">Name</span></th><th><span data-l="ar">الكلية</span><span data-l="en">College</span></th><th><span data-l="ar">الهوايات</span><span data-l="en">Hobbies</span></th><th><span data-l="ar">معرفته بالمجال</span><span data-l="en">Field knowledge</span></th><th><span data-l="ar">الفئة</span><span data-l="en">Group</span></th></tr></thead><tbody id="adminRows"></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3><span data-l="ar">أجزاء السيشن الأولى</span><span data-l="en">Session 1 parts</span></h3>
+    <div class="parts" id="partCards"></div>
+  </div>
+
+  <div class="sec">
+    <h3><span data-l="ar">خريطة الكورس: 3 ليفلات</span><span data-l="en">Course map: 3 levels</span></h3>
+    <div class="levels">
+      <div class="lvl"><span class="ln">01</span><b>Level 1</b><ul><li><a href="#s1-uiux">Session 1 · Introduction UI/UX</a></li><li><span><span data-l="ar">السيشنز الجاية هتنزل هنا</span><span data-l="en">Next sessions will appear here</span></span></li></ul></div>
+      <div class="lvl soon"><span class="ln">02</span><b>Level 2</b><ul><li><span>🔒 <span data-l="ar">قريبًا</span><span data-l="en">Coming soon</span></span></li></ul></div>
+      <div class="lvl soon"><span class="ln">03</span><b>Level 3</b><ul><li><span>🔒 <span data-l="ar">قريبًا</span><span data-l="en">Coming soon</span></span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PART 1: UI vs UX ================= -->
+<section class="view" data-view="s1-uiux" hidden data-title-ar="UI و UX: الفرق" data-title-en="UI vs UX">
+  <div class="phead">
+    <div>
+      <div class="kick">Level 1 · Session 1 · Part 1</div>
+      <div class="ttl">UI vs. UX Design:<br><em>What's the Difference?</em></div>
+      <h2><span data-l="ar">الفرق بين واجهة المستخدم وتجربة المستخدم</span><span data-l="en">User interface versus user experience</span></h2>
+      <ul class="goals"><li><span data-l="ar">تعريف UI و UX</span><span data-l="en">Define UI and UX</span></li><li><span data-l="ar">مين بيعمل إيه في الفريق</span><span data-l="en">Who does what on the team</span></li><li><span data-l="ar">تفرّق بينهم في أمثلة حقيقية</span><span data-l="en">Tell them apart in real examples</span></li></ul>
+    </div>
+    <div class="art"><img src="img/man-desk.webp" alt=""></div>
+  </div>
+
+  <div class="two">
+    <div class="card ui"><span class="tag">UI · User Interface</span><h4><span data-l="ar">واجهة المستخدم</span><span data-l="en">The user interface</span></h4><p><span data-l="ar">هي واجهة المستخدم، وتشمل الشاشات، الأزرار، الأيقونات، المفاتيح، وكل العناصر البصرية اللي بتتفاعل معاها أثناء استخدامك لموقع، تطبيق، أو أي جهاز إلكتروني.</span><span data-l="en">The screens, buttons, icons, switches and every visual element you interact with while using a website, an app or any electronic device.</span></p></div>
+    <div class="card ux"><span class="tag">UX · User Experience</span><h4><span data-l="ar">تجربة المستخدم</span><span data-l="en">The user experience</span></h4><p><span data-l="ar">هي تجربة المستخدم بالكامل، وبتعبّر عن كل تفاعلك مع المنتج، بما في ذلك شعورك أثناء وبعد هذا التفاعل.</span><span data-l="en">The whole experience: every interaction you have with the product, including how you feel during and after it.</span></p></div>
+  </div>
+
+  <div class="sec">
+    <h3><span data-l="ar">مين بيعمل إيه؟</span><span data-l="en">Who does what?</span> <span class="en">UI vs. UX Designer</span></h3>
+    <div class="two">
+      <div class="card ux"><span class="tag">UX Designer</span><ul>
+        <li><span data-l="ar">بيركز على التجربة الكاملة اللي بيعيشها المستخدم مع المنتج، بهدف إنه يخلي المنتج عملي، سهل الوصول، وممتع في الاستخدام.</span><span data-l="en">Focuses on the whole experience a user has with the product, so it is practical, accessible and enjoyable to use.</span></li>
+        <li><span data-l="ar">مصطلح UX غالبًا بيستخدم للمنتجات الرقمية، لكن ممكن يطبّق على منتجات أو خدمات غير رقمية برضه (زي ماكينة القهوة أو نظام النقل).</span><span data-l="en">UX is mostly used for digital products, but it also applies to non-digital products and services (like a coffee machine or a transport system).</span></li></ul></div>
+      <div class="card ui"><span class="tag">UI Designer</span><ul>
+        <li><span data-l="ar">بيركز على إنشاء الأجزاء الرسومية في التطبيقات، المواقع والأجهزة: العناصر اللي المستخدم بيتفاعل معاها مباشرة.</span><span data-l="en">Creates the graphical parts of apps, websites and devices: the elements users interact with directly.</span></li>
+        <li><span data-l="ar">بخلاف UX اللي ممكن يطبّق على أي منتج أو خدمة، مصطلح UI خاص فقط بالمنتجات الرقمية. هدف مصمم الـ UI إنه يخلي التطبيقات والمواقع جذابة بصريًا وسهلة التصفح.</span><span data-l="en">Unlike UX, which can apply to any product or service, UI is specific to digital products. The UI designer's goal is apps and sites that look appealing and are easy to browse.</span></li></ul></div>
+    </div>
+    <div class="tbl"><table class="t"><thead><tr><th class="lat">UX designer</th><th class="lat">UI designer</th></tr></thead><tbody id="dsgTable"></tbody></table></div>
+  </div>
+
+  <div class="sec">
+    <h3><span data-l="ar">ومين بيحوّل التصميم لموقع شغال؟</span><span data-l="en">And who turns the design into a working site?</span></h3>
+    <div class="two">
+      <div class="card"><span class="tag">UI Developer</span><p><span data-l="ar">دوره إنه يحوّل أفكار التصميم الإبداعية لحقيقة باستخدام تقنيات الفرونت إند. بيفهم حل واجهة المستخدم من ناحية الهدف العملي والرؤية الإبداعية، ويحوّله لسوفتوير متنفّذ.</span><span data-l="en">Turns creative design concepts into reality with front-end technology. They understand the interface both in its practical intent and its creative vision, and engineer it into software.</span></p></div>
+      <div class="card"><span class="tag">Back-end Developer</span><p><span data-l="ar">الخبراء اللي بيبنوا ويصونوا الأنظمة اللي بتعالج البيانات وبتنفّذ العمليات في المواقع. بعكس الفرونت إند اللي بيتحكم في كل اللي بتشوفه، الباك إند مسؤول عن تخزين البيانات، الأمان، وباقي وظايف السيرفر اللي مش بتشوفها.</span><span data-l="en">The experts who build and maintain the mechanisms that process data and perform actions on websites. Unlike front-end developers, who control everything you see, back-end developers handle data storage, security and other server-side functions you cannot see.</span></p></div>
+    </div>
+    <figure class="fig"><div class="art" style="background:#F1F1F1;max-width:640px;justify-self:center;margin-inline:auto"><img src="img/tools.webp" alt="Figma, Photoshop, Adobe XD, JavaScript, HTML, CSS"></div><figcaption><span data-l="ar">أدوات التصميم (Figma و Photoshop و Adobe XD) فوق، ولغات التنفيذ (JS و HTML و CSS) تحت.</span><span data-l="en">Design tools (Figma, Photoshop, Adobe XD) on top; build languages (JS, HTML, CSS) below.</span></figcaption></figure>
+  </div>
+
+  <div class="sec">
+    <h3><span data-l="ar">نص المخ اليمين ونص المخ الشمال</span><span data-l="en">Two halves of one brain</span> <span class="en">Knowing the difference</span></h3>
+    <figure class="fig"><div class="art" style="background:#fff"><img src="img/brain.webp" alt="UX: interaction design, wireframes and prototypes, information architect, user research, scenarios. UI: visual design, colours, graphic designer, layouts, typography."></div></figure>
+    <div class="tool" id="sortTool">
+      <h4><span data-l="ar">لعبة: صنّف المهارة، UI ولا UX؟</span><span data-l="en">Game: sort each skill, UI or UX?</span></h4>
+      <p class="hint"><span data-l="ar">دوس على UI أو UX جنب كل مهارة، وبعدين صحّح.</span><span data-l="en">Tap UI or UX beside each skill, then check.</span></p>
+      <div class="sort" id="sortList"></div>
+      <div class="btns"><button type="button" class="btn" id="sortCheck"><span data-l="ar">صحّح</span><span data-l="en">Check</span></button><button type="button" class="btn ghost" id="sortReset"><span data-l="ar">إعادة</span><span data-l="en">Reset</span></button><span class="score" id="sortOut" aria-live="polite"></span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3><span data-l="ar">أمثلة من الحياة</span><span data-l="en">Real-world examples</span></h3>
+    <div class="tool">
+      <h4><span data-l="ar">تصويت: لو هتشتري كاتشب، تختار أنهي ازازة؟</span><span data-l="en">Vote: buying ketchup, which bottle do you pick?</span></h4>
+      <div class="art" style="background:#fff;max-width:520px;margin-inline:auto"><img src="img/ketchup.webp" alt="Glass ketchup bottle labelled UI next to an upside-down squeeze bottle labelled UX"></div>
+      <div class="poll" data-poll="ketchup"><button type="button" data-v="glass"><span data-l="ar">الإزازة الزجاج (الشمال)</span><span data-l="en">The glass bottle (left)</span></button><button type="button" data-v="squeeze"><span data-l="ar">الإزازة البلاستيك المقلوبة (اليمين)</span><span data-l="en">The upside-down squeeze bottle (right)</span></button></div>
+      <div class="pres" id="res-ketchup" hidden></div>
+      <div class="tip" id="ketchupLesson" hidden><b><span data-l="ar">الدرس</span><span data-l="en">The lesson</span></b><p><span data-l="ar">الإزازة الزجاج شكلها حلو وكلاسيك (UI)، بس الكاتشب بيفضل محبوس فيها. الإزازة المقلوبة اتصممت حوالين المستخدم: الكاتشب دايمًا عند الفتحة وبتعصرها بإيد واحدة (UX). التجربة الحلوة مش بس شكل.</span><span data-l="en">The glass bottle looks classic (UI), but the ketchup stays stuck inside. The upside-down bottle was designed around the user: the ketchup is always at the cap and you squeeze it with one hand (UX). A good experience is more than looks.</span></p></div>
+    </div>
+    <div class="gal" id="exGal"></div>
+  </div>
+
+  <div class="quiz" data-quiz="uiux"></div>
+  <div class="ask" data-p="uiux"></div>
+  <div class="nextp"><a class="btn ghost" href="#home"><span data-l="ar">الرئيسية</span><span data-l="en">Home</span></a><a class="btn" href="#s1-usability"><span data-l="ar">الجزء الجاي: Usability</span><span data-l="en">Next: Usability</span></a></div>
+</section>
+
+<!-- ================= PART 2: Usability ================= -->
+<section class="view" data-view="s1-usability" hidden data-title-ar="Usability: قابلية الاستخدام" data-title-en="What is Usability?">
+  <div class="phead">
+    <div>
+      <div class="kick">Level 1 · Session 1 · Part 2</div>
+      <div class="ttl">What is <em>Usability?</em></div>
+      <h2><span data-l="ar">قابلية الاستخدام: المنتج سهل ولا بيتعبك؟</span><span data-l="en">Is the product easy, or does it fight you?</span></h2>
+      <ul class="goals"><li><span data-l="ar">تعريف Usability</span><span data-l="en">Define usability</span></li><li><span data-l="ar">تحكم على منتجات حقيقية</span><span data-l="en">Judge real products</span></li><li><span data-l="ar">أبواب نورمان واللغة في التصميم</span><span data-l="en">Norman doors and wording</span></li></ul>
+    </div>
+    <div class="art" style="background:#fff;border-radius:14px"><img src="img/usability.webp" alt=""></div>
+  </div>
+  <div class="card" style="border-inline-start:5px solid var(--accent)">
+    <p class="lead"><span data-l="ar">هي مقياس لمدى قدرة مستخدم معيّن، في سياق معيّن، على استخدام منتج أو تصميم لتحقيق هدف محدد <b>بكفاءة وفعالية ورضا</b>.</span><span data-l="en">A measure of how well a specific user, in a specific context, can use a product or design to reach a defined goal <b>efficiently, effectively and with satisfaction</b>.</span></p>
+    <p><span data-l="ar">المصممون عادةً بيقيسوا قابلية الاستخدام للتصميم خلال كل مراحل التطوير، من الـ Wireframes (النماذج المبدئية) لحد النسخة النهائية، لضمان الوصول لأعلى مستوى من سهولة الاستخدام.</span><span data-l="en">Designers measure usability at every stage of development, from wireframes to the final version, to reach the highest ease of use.</span></p>
+  </div>
+
+  <div class="sec">
+    <h3><span data-l="ar">إيه رأيك في المنتج ده؟</span><span data-l="en">What do you think about this product?</span></h3>
+    <p class="lead"><span data-l="ar">احكم على كل منتج الأول، وبعدين شوف التحليل ورأي باقي الدفعة.</span><span data-l="en">Judge each product first, then see the analysis and what the rest of the class thought.</span></p>
+    <div class="prods" id="prods"></div>
+  </div>
+
+  <div class="sec">
+    <h3><span data-l="ar">تزق ولا تشد؟ أبواب نورمان</span><span data-l="en">Push or pull? Norman doors</span></h3>
+    <div class="two">
+      <div class="prose"><p><span data-l="ar">الـ UX الكويس لازم يوضّح للمستخدم على طول الغرض من التصميم. مثلًا في تصميم الباب: لو اخترنا مقبض مسطّح (لوح)، المستخدم هيفهم فورًا إنه محتاج <b>يزق</b>. ولو مقبض بارز تمسكه بإيدك، المعنى إنه <b>يشد</b>.</span><span data-l="en">Good UX shows users right away what a design is for. With a door, a flat plate tells people straight away to <b>push</b>; a handle you can grip means <b>pull</b>.</span></p><p><span data-l="ar">الباب اللي محتاج يافطة «ادفع» أو «اسحب» عشان تفهمه اسمه «باب نورمان»: تصميمه بيقول حاجة والصح حاجة تانية.</span><span data-l="en">A door that needs a "push" or "pull" sign is called a "Norman door": its design says one thing while the right action is another.</span></p></div>
+      <div class="art" style="background:#fff"><img src="img/norman.webp" alt="Two doors: one with a flat plate and one with a handle bar"></div>
+    </div>
+    <div class="tool">
+      <h4><span data-l="ar">جرّب بنفسك: كل باب ده بيتفتح إزاي؟</span><span data-l="en">Try it: how does each door open?</span></h4>
+      <div class="doors" id="doors"></div>
+      <div class="btns"><button type="button" class="btn" id="doorCheck"><span data-l="ar">صحّح</span><span data-l="en">Check</span></button><span class="score" id="doorOut" aria-live="polite"></span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3><span data-l="ar">كويس ولا وحش؟</span><span data-l="en">Good or bad?</span></h3>
+    <div class="two">
+      <figure class="fig card"><div class="art" style="background:#fff"><img src="img/quiz-app.webp" alt="Two quiz screens: a plain one marked wrong and one with a progress bar, icons and a Continue button marked right"></div>
+        <figcaption><span data-l="ar">الشاشة اليمين أحسن: فيها شريط تقدّم بيقولك انت فين، أيقونات جنب كل اختيار، اختيارك ظاهر بوضوح، وزرار Continue واضح. الشمال مجرد قايمة كلام.</span><span data-l="en">The right screen wins: a progress bar shows where you are, icons sit beside each option, your choice is clearly marked and the Continue button is obvious. The left is just a list of words.</span></figcaption></figure>
+      <figure class="fig card"><div class="art" style="background:#20232a"><img src="img/delete.webp" alt="Two Delete Account dialogs: a wordy 25-word one and a concise 9-word list"></div>
+        <figcaption><b><span data-l="ar">اللغة (Language)</span><span data-l="en">Language</span></b> · <span data-l="ar">نافذة حذف الحساب: الأولى كلام كتير (25 كلمة) وصعب تقراه بسرعة. التانية قايمة مختصرة (9 كلمات) بتقولك فورًا هتخسر إيه: البروفايل والرسايل والصور.</span><span data-l="en">Delete-account popup: the first is wordy (25 words) and hard to scan. The second is a short list (9 words) that tells you at once what you'll lose: profile, messages and photos.</span></figcaption></figure>
+    </div>
+  </div>
+
+  <div class="quiz" data-quiz="usability"></div>
+  <div class="ask" data-p="usability"></div>
+  <div class="nextp"><a class="btn ghost" href="#s1-uiux"><span data-l="ar">الجزء اللي فات</span><span data-l="en">Previous</span></a><a class="btn" href="#s1-factors"><span data-l="ar">الجزء الجاي: عوامل الـ UX</span><span data-l="en">Next: UX factors</span></a></div>
+</section>
+
+<!-- ================= PART 3: Factors ================= -->
+<section class="view" data-view="s1-factors" hidden data-title-ar="العوامل اللي بتأثر على UX" data-title-en="Factors that influence UX">
+  <div class="phead">
+    <div>
+      <div class="kick">Level 1 · Session 1 · Part 3</div>
+      <div class="ttl">Attributes every product <em>MUST</em> have</div>
+      <h2><span data-l="ar">العوامل اللي بتأثر على تجربة المستخدم</span><span data-l="en">The factors that shape user experience</span></h2>
+      <ul class="goals"><li><span data-l="ar">7 صفات في خلية النحل</span><span data-l="en">7 attributes in the honeycomb</span></li><li><span data-l="ar">تقيّم تطبيق بنفسك</span><span data-l="en">Rate an app yourself</span></li></ul>
+    </div>
+    <div class="art" style="background:#fff;border-radius:14px"><img src="img/attributes.webp" alt=""></div>
+  </div>
+  <div class="hc-wrap">
+    <div class="hc"><svg viewBox="-150 -140 300 280" id="hcSvg" role="group" aria-label="UX honeycomb"></svg></div>
+    <div class="hc-info" id="hcInfo" aria-live="polite"></div>
+  </div>
+  <div class="tip"><b><span data-l="ar">إزاي تفتكرهم؟</span><span data-l="en">How to remember them</span></b><p><span data-l="ar">الـ 6 اللي حوالين الخلية لو اتحققوا، المنتج بيبقى «Valuable»: ليه قيمة للمستخدم وللبيزنس. دوس على أي خلية.</span><span data-l="en">Meet the six outer cells and the product becomes "Valuable": worth something to users and the business. Tap any cell.</span></p></div>
+
+  <div class="tool" id="rateTool">
+    <h4><span data-l="ar">قيّم تطبيق بتستخدمه كل يوم</span><span data-l="en">Rate an app you use every day</span></h4>
+    <div class="fld" style="max-width:360px"><label for="rateApp"><span data-l="ar">اسم التطبيق</span><span data-l="en">App name</span></label><input type="text" id="rateApp" maxlength="60" data-ph-ar="مثلًا: إنستاباي" data-ph-en="e.g. Instagram"></div>
+    <div class="rate" id="rateRows"></div>
+    <div class="verdict mid" id="rateOut" aria-live="polite"></div>
+  </div>
+
+  <div class="quiz" data-quiz="factors"></div>
+  <div class="ask" data-p="factors"></div>
+  <div class="nextp"><a class="btn ghost" href="#s1-usability"><span data-l="ar">الجزء اللي فات</span><span data-l="en">Previous</span></a><a class="btn" href="#s1-web"><span data-l="ar">الجزء الجاي: الويب بيشتغل إزاي</span><span data-l="en">Next: How the web works</span></a></div>
+</section>
+
+<!-- ================= PART 4: Web ================= -->
+<section class="view" data-view="s1-web" hidden data-title-ar="الويب بيشتغل إزاي" data-title-en="How the web works">
+  <div class="phead">
+    <div>
+      <div class="kick">Level 1 · Session 1 · Part 4</div>
+      <div class="ttl">How <em>Web</em> Works</div>
+      <h2><span data-l="ar">من لحظة ما تكتب اللينك لحد ما الصفحة تظهر</span><span data-l="en">From typing a link to seeing the page</span></h2>
+      <ul class="goals"><li>Hosting</li><li>Server</li><li>Front-end / Back-end</li></ul>
+    </div>
+    <div class="art" style="background:#fff;border-radius:14px"><img src="img/web.webp" alt=""></div>
+  </div>
+  <div class="tool">
+    <h4><span data-l="ar">شوف الطلب وهو ماشي</span><span data-l="en">Watch a request travel</span></h4>
+    <div class="flow" id="flow"></div>
+    <div class="flow-cap" id="flowCap" aria-live="polite"></div>
+    <div class="btns"><button type="button" class="btn" id="flowGo"><span data-l="ar">افتح الموقع ▶</span><span data-l="en">Open the website ▶</span></button><button type="button" class="btn ghost" id="flowStep"><span data-l="ar">خطوة خطوة</span><span data-l="en">Step by step</span></button></div>
+  </div>
+  <div class="two">
+    <div class="card"><span class="tag">Web hosting</span><p><span data-l="ar">الاستضافة خدمة بتخلّي موقعك منشور على الإنترنت ومتاح للناس. لما تشترك فيها، بتأجّر مساحة على سيرفر حقيقي تحط فيها كل ملفات وبيانات موقعك.</span><span data-l="en">A service that publishes your website online so the public can reach it. When you sign up, you rent space on a physical server to store all your site's files and data.</span></p></div>
+    <div class="card"><span class="tag">Server</span><p><span data-l="ar">جهاز أو برنامج بيقدّم خدمات أو بيانات لأجهزة تانية (Clients) عبر الشبكة.</span><span data-l="en">A device or program that provides services or data to other devices (clients) over the network.</span></p></div>
+    <div class="card"><span class="tag">HTML · CSS</span><p><span data-l="ar">HTML لغة ترميز لبناء هيكل صفحات الويب. CSS لغة تنسيق لتصميم مظهرها.</span><span data-l="en">HTML is a markup language that builds a web page's structure. CSS is a style language that designs how it looks.</span></p></div>
+    <div class="card"><span class="tag">Bug</span><p><span data-l="ar">خطأ أو خلل في البرنامج أو النظام بيؤدي لعمل غير صحيح أو نتايج غير متوقعة.</span><span data-l="en">An error or flaw in a program or system that causes wrong behaviour or unexpected results.</span></p></div>
+  </div>
+  <figure class="fig"><div class="art" style="background:#fff"><img src="img/hosting.webp" alt="How does web hosting work: website users, internet, web server (host), website files"></div></figure>
+  <div class="quiz" data-quiz="web"></div>
+  <div class="ask" data-p="web"></div>
+  <div class="nextp"><a class="btn ghost" href="#s1-factors"><span data-l="ar">الجزء اللي فات</span><span data-l="en">Previous</span></a><a class="btn" href="#s1-research"><span data-l="ar">الجزء الجاي: البحث مع المستخدمين</span><span data-l="en">Next: User research</span></a></div>
+</section>
+
+<!-- ================= PART 5: Research ================= -->
+<section class="view" data-view="s1-research" hidden data-title-ar="المقابلات والاستبيان" data-title-en="Interviews vs surveys">
+  <div class="phead">
+    <div>
+      <div class="kick">Level 1 · Session 1 · Part 5</div>
+      <div class="ttl">Why interviewing users is not the same as <em>sending out a survey?</em></div>
+      <h2><span data-l="ar">الفرق ما بين المقابلات والاستبيان</span><span data-l="en">Interviews versus surveys</span></h2>
+      <ul class="goals"><li>Interview · Survey</li><li>Quantitative · Qualitative</li><li>Card sorting · Task flow</li></ul>
+    </div>
+    <div class="art"><img src="img/reader.webp" alt=""></div>
+  </div>
+  <div class="two">
+    <div class="card ux"><span class="tag">User Interview</span><h4><span data-l="ar">المقابلات</span><span data-l="en">Interviews</span></h4><p><span data-l="ar">بتتيح طرح أسئلة مفتوحة، استكشاف العمق، والحصول على تفاصيل شخصية وفهم السياق ورا الإجابات.</span><span data-l="en">Let you ask open questions, explore in depth, get personal detail and understand the context behind answers.</span></p></div>
+    <div class="card ui"><span class="tag">Survey</span><h4><span data-l="ar">الاستبيانات</span><span data-l="en">Surveys</span></h4><p><span data-l="ar">غالبًا أسئلة مغلقة أو محدودة، بتتجمع من عدد أكبر من الناس، لكنها ما بتوفّرش نفس العمق في الفهم.</span><span data-l="en">Mostly closed or limited questions collected from more people, without the same depth of understanding.</span></p></div>
+    <div class="card"><span class="tag">Quantitative</span><p><span data-l="ar">أبحاث بتعتمد على البيانات الرقمية والإحصائيات لقياس السلوكيات. بتجاوب على «كام؟».</span><span data-l="en">Research based on numbers and statistics to measure behaviour. It answers "how many?".</span></p></div>
+    <div class="card"><span class="tag">Qualitative</span><p><span data-l="ar">أبحاث بتعتمد على الملاحظات والتجارب لفهم دوافع وسلوكيات المستخدمين. بتجاوب على «ليه؟».</span><span data-l="en">Research based on observation and experience to understand users' motives and behaviour. It answers "why?".</span></p></div>
+  </div>
+  <div class="tool" id="csTool">
+    <h4>Card Sorting</h4>
+    <p class="hint"><span data-l="ar">طريقة بحث بنرتّب فيها المعلومات ونصنّفها بحيث تعكس التنظيم اللي في دماغ المستخدم، عشان نحسّن هيكلة المحتوى. جرّب النوعين على ميزات تطبيق توصيل:</span><span data-l="en">A research method for arranging and grouping information the way users think about it, to improve content structure. Try both kinds on a delivery app's features:</span></p>
+    <div class="tabs" id="csTabs"><button type="button" data-m="closed" class="on">Closed card sorting</button><button type="button" data-m="open">Open card sorting</button></div>
+    <p class="hint" id="csHint"></p>
+    <div class="btns" id="csAdd" hidden><div class="fld" style="flex:1 1 220px"><input type="text" id="csNew" maxlength="30" data-ph-ar="اسم مجموعة جديدة" data-ph-en="New group name"></div><button type="button" class="btn ghost" id="csAddBtn"><span data-l="ar">ضيف مجموعة</span><span data-l="en">Add group</span></button></div>
+    <div class="cs"><div class="cs-list" id="csList"></div><div class="cs-groups" id="csGroups"></div></div>
+  </div>
+  <div class="tool">
+    <h4>Task Flow</h4>
+    <p class="hint"><span data-l="ar">تسلسل الخطوات اللي المستخدم بيعملها عشان يخلّص مهمة محددة. رتّب خطوات شراء منتج من موقع إلكتروني:</span><span data-l="en">The sequence of steps a user takes to finish one task. Put the steps of buying a product online in order:</span></p>
+    <ol class="order" id="tfList"></ol>
+    <div class="btns"><button type="button" class="btn" id="tfCheck"><span data-l="ar">صحّح الترتيب</span><span data-l="en">Check the order</span></button><button type="button" class="btn ghost" id="tfShuffle"><span data-l="ar">لخبطهم تاني</span><span data-l="en">Shuffle</span></button><span class="score" id="tfOut" aria-live="polite"></span></div>
+  </div>
+  <div class="quiz" data-quiz="research"></div>
+  <div class="ask" data-p="research"></div>
+  <div class="nextp"><a class="btn ghost" href="#s1-web"><span data-l="ar">الجزء اللي فات</span><span data-l="en">Previous</span></a><a class="btn" href="#s1-glossary"><span data-l="ar">الجزء الجاي: قاموس المصطلحات</span><span data-l="en">Next: Glossary</span></a></div>
+</section>
+
+<!-- ================= PART 6: Glossary ================= -->
+<section class="view" data-view="s1-glossary" hidden data-title-ar="قاموس المصطلحات" data-title-en="Glossary of terms">
+  <div class="phead">
+    <div>
+      <div class="kick">Level 1 · Session 1 · Part 6</div>
+      <div class="ttl">Glossary <em>of terms.</em></div>
+      <h2><span data-l="ar">قاموس المصطلحات</span><span data-l="en">The words you'll hear every session</span></h2>
+      <ul class="goals"><li><span data-l="ar">ابحث في أي مصطلح</span><span data-l="en">Search any term</span></li><li><span data-l="ar">علّم اللي حفظته</span><span data-l="en">Mark what you know</span></li><li><span data-l="ar">كروت مراجعة</span><span data-l="en">Flashcards</span></li></ul>
+    </div>
+    <div class="art" style="background:#fff;border-radius:14px"><img src="img/glossary.webp" alt=""></div>
+  </div>
+  <div class="tool">
+    <div class="gl-top"><input type="search" id="glSearch" data-ph-ar="دوّر على مصطلح…" data-ph-en="Search a term…" aria-label="Search"><span id="glCount" class="score"></span></div>
+    <div class="gl" id="glList"></div>
+  </div>
+  <div class="tool">
+    <h4><span data-l="ar">كروت المراجعة</span><span data-l="en">Flashcards</span></h4>
+    <div class="flash" id="flash" role="button" tabindex="0"></div>
+    <div class="btns"><button type="button" class="btn ghost" id="fPrev"><span data-l="ar">اللي قبله</span><span data-l="en">Previous</span></button><button type="button" class="btn" id="fFlip"><span data-l="ar">اقلب الكارت</span><span data-l="en">Flip</span></button><button type="button" class="btn ghost" id="fNext"><span data-l="ar">اللي بعده</span><span data-l="en">Next</span></button><span class="lat" id="fPos"></span></div>
+  </div>
+  <div class="quiz" data-quiz="glossary"></div>
+  <div class="ask" data-p="glossary"></div>
+  <div class="nextp"><a class="btn ghost" href="#s1-research"><span data-l="ar">الجزء اللي فات</span><span data-l="en">Previous</span></a><a class="btn" href="#s1-innovate"><span data-l="ar">الجزء الجاي: وقت الابتكار</span><span data-l="en">Next: Innovation time</span></a></div>
+</section>
+
+<!-- ================= PART 7: Innovation time ================= -->
+<section class="view" data-view="s1-innovate" hidden data-title-ar="وقت الابتكار" data-title-en="Innovation time">
+  <div class="phead">
+    <div>
+      <div class="kick">Level 1 · Session 1 · Part 7</div>
+      <div class="ttl">innovation <em>time</em></div>
+      <h2><span data-l="ar">المهمة: فكرة تطبيقك الأول</span><span data-l="en">Task: your first app idea</span></h2>
+      <ol class="goals" style="list-style:none"><li>1. <span data-l="ar">اكتب وصف الفكرة + المشكلة اللي بيحلها التطبيق</span><span data-l="en">Describe the idea + the problem the app solves</span></li><li>2. <span data-l="ar">ارسم مسار المستخدم (User Flow) على ورقة</span><span data-l="en">Draw the user flow on paper</span></li><li>3. <span data-l="ar">ارفع صورة الـ User Flow مع الواجب</span><span data-l="en">Upload a photo of the user flow</span></li></ol>
+    </div>
+    <div class="art"><img src="img/innovate.webp" alt=""></div>
+  </div>
+  <form class="formbox" id="hwForm" novalidate>
+    <div class="btns"><h3 style="font-size:1.2rem"><span data-l="ar">تسليم المهمة</span><span data-l="en">Hand in the task</span></h3><span class="privacy">🔒 <span data-l="ar">بيوصل للمحاضر بس</span><span data-l="en">Only your instructor sees it</span></span></div>
+    <div class="form-grid">
+      <div class="fld"><label for="hw-name"><span data-l="ar">اسمك</span><span data-l="en">Your name</span></label><input type="text" id="hw-name" maxlength="80"></div>
+      <div class="fld"><label for="hw-app"><span data-l="ar">اسم التطبيق</span><span data-l="en">App name</span></label><input type="text" id="hw-app" maxlength="60"></div>
+      <div class="fld wide"><label for="hw-idea"><span data-l="ar">وصف الفكرة</span><span data-l="en">The idea</span></label><textarea id="hw-idea" maxlength="1200"></textarea></div>
+      <div class="fld wide"><label for="hw-problem"><span data-l="ar">المشكلة اللي بيحلها</span><span data-l="en">The problem it solves</span></label><textarea id="hw-problem" maxlength="800"></textarea></div>
+      <div class="fld wide"><span class="lbl"><span data-l="ar">خطوات الـ User Flow (من فتح التطبيق لحد ما المستخدم يوصل لهدفه)</span><span data-l="en">User flow steps (from opening the app to reaching the goal)</span></span>
+        <div class="steps" id="hwSteps"></div>
+        <div class="btns"><button type="button" class="btn ghost" id="hwAddStep">+ <span data-l="ar">خطوة</span><span data-l="en">Step</span></button></div>
+      </div>
+      <div class="fld wide"><span class="lbl"><span data-l="ar">شكل الـ Flow بتاعك</span><span data-l="en">Your flow</span></span><div class="flowmap" id="hwMap"></div></div>
+      <div class="fld wide"><label for="hw-photo"><span data-l="ar">صورة الرسمة على الورقة</span><span data-l="en">Photo of your paper drawing</span></label><input type="file" id="hw-photo" accept="image/png,image/jpeg,image/webp"><small id="hwPhotoMsg" style="color:var(--muted)"></small><img id="hwPreview" alt="" hidden style="max-width:280px;border-radius:10px;border:1px solid var(--line)"></div>
+    </div>
+    <div class="btns"><button type="submit" class="btn" id="hwSave"><span data-l="ar">سلّم المهمة</span><span data-l="en">Hand it in</span></button><span class="form-msg" id="hwMsg" aria-live="polite"></span></div>
+  </form>
+  <div class="admin" id="hwAdmin" hidden>
+    <span class="badge"><span data-l="ar">لوحة المحاضر · المهام المسلّمة</span><span data-l="en">Instructor panel · submissions</span></span>
+    <div class="hw-list" id="hwList"></div>
+  </div>
+  <div class="ask" data-p="innovate"></div>
+  <div class="thanks">Thank you<br>very much!</div>
+  <div class="nextp"><a class="btn ghost" href="#s1-glossary"><span data-l="ar">الجزء اللي فات</span><span data-l="en">Previous</span></a><a class="btn" href="#final"><span data-l="ar">اختبار السيشن ★</span><span data-l="en">Session exam ★</span></a></div>
+</section>
+
+<!-- ================= FINAL ================= -->
+<section class="view" data-view="final" hidden data-title-ar="اختبار السيشن الأولى" data-title-en="Session 1 exam">
+  <div class="final">
+    <h2 style="font-size:1.7rem"><span data-l="ar">اختبار السيشن الأولى</span><span data-l="en">Session 1 exam</span></h2>
+    <p><span data-l="ar">12 سؤال متلخبطين من كل الأجزاء. النجاح من 70٪. كل مرة تدوس «اختبار جديد» الأسئلة بتتغيّر.</span><span data-l="en">12 mixed questions from every part. Pass mark 70%. Each "New exam" draws different questions.</span></p>
+    <div id="finalBox"></div>
+  </div>
+</section>
+
+</main>
+</div>
+</div>
+<footer class="wrap"><div><span data-l="ar">كورس UI/UX · الليفل الأول · السيشن الأولى · م/ إسلام السيد · معهد البيان. إجاباتك وتقدّمك بيتحفظوا على جهازك.</span><span data-l="en">UI/UX course · Level 1 · Session 1 · Eng. Eslam El-Sayed · Albyan Institute. Your answers and progress are saved on this device.</span></div></footer>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ROOT=$('root');
+const KEY='darbna-uiux-l1s1-v1';
+let S={quiz:{},lang:'ar',sort:{},polls:{},prod:{},rate:{},cs:{closed:{},open:{},groups:[]},known:{},hw:null,asks:{},final:null};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+let LANG=S.lang==='en'?'en':'ar';
+const tr=x=>x==null?'':(typeof x==='string'?x:(x[LANG]||x.ar||''));
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- parts ---------- */
+const PARTS=[
+ {id:'uiux',v:'s1-uiux',t:{ar:'UI و UX: إيه الفرق؟',en:'UI vs UX: the difference'},s:'UI vs UX'},
+ {id:'usability',v:'s1-usability',t:{ar:'Usability: قابلية الاستخدام',en:'What is usability?'},s:'Usability'},
+ {id:'factors',v:'s1-factors',t:{ar:'العوامل اللي بتأثر على UX',en:'Factors that influence UX'},s:'Factors'},
+ {id:'web',v:'s1-web',t:{ar:'الويب بيشتغل إزاي',en:'How the web works'},s:'Web'},
+ {id:'research',v:'s1-research',t:{ar:'المقابلات والاستبيان',en:'Interviews vs surveys'},s:'Research'},
+ {id:'glossary',v:'s1-glossary',t:{ar:'قاموس المصطلحات',en:'Glossary of terms'},s:'Glossary'},
+ {id:'innovate',v:'s1-innovate',t:{ar:'وقت الابتكار (المهمة)',en:'Innovation time (task)'},s:'Task'}
+];
+const PASS=0.6;
+function partDone(id){if(id==='innovate')return !!S.hw;const r=S.quiz[id];return !!(r&&r.best/r.total>=PASS);}
+
+/* ---------- quiz bank ---------- */
+const QUIZ={
+uiux:[
+ {q:{ar:'الـ UI هو:',en:'UI is:'},o:[{ar:'العناصر البصرية اللي بتتفاعل معاها: شاشات وأزرار وأيقونات',en:'The visual elements you interact with: screens, buttons, icons'},{ar:'إحساسك بعد ما تستخدم المنتج',en:'How you feel after using the product'},{ar:'السيرفر اللي عليه الموقع',en:'The server hosting the site'},{ar:'قاعدة البيانات',en:'The database'}],a:0,w:{ar:'UI = User Interface، واجهة المستخدم.',en:'UI = user interface.'}},
+ {q:{ar:'الـ UX هو:',en:'UX is:'},o:[{ar:'التجربة الكاملة مع المنتج، بما فيها شعورك أثناء وبعد الاستخدام',en:'The whole experience with a product, including how you feel during and after'},{ar:'الألوان بس',en:'Only the colours'},{ar:'لغة برمجة',en:'A programming language'},{ar:'اللوجو',en:'The logo'}],a:0,w:{ar:'UX = User Experience.',en:'UX = user experience.'}},
+ {t:'tf',q:{ar:'الـ UX ممكن يطبّق على منتجات غير رقمية زي ماكينة القهوة أو نظام النقل.',en:'UX can apply to non-digital products like a coffee machine or a transport system.'},a:true,w:{ar:'أي منتج أو خدمة ليها تجربة استخدام.',en:'Any product or service has a user experience.'}},
+ {t:'tf',q:{ar:'مصطلح UI بيستخدم للمنتجات الرقمية وغير الرقمية بنفس الدرجة.',en:'UI applies equally to digital and non-digital products.'},a:false,w:{ar:'UI خاص بالمنتجات الرقمية فقط.',en:'UI is specific to digital products.'}},
+ {q:{ar:'مين بيحوّل التصميم لكود شغال بـ HTML و CSS و JavaScript؟',en:'Who turns the design into working code with HTML, CSS and JavaScript?'},o:['UI Developer','UX Researcher','Back-end Developer','Graphic Designer'],a:0,w:{ar:'الـ UI Developer بيستخدم تقنيات الفرونت إند.',en:'The UI developer uses front-end technology.'}},
+ {q:{ar:'الـ Back-end Developer مسؤول عن:',en:'A back-end developer is responsible for:'},o:[{ar:'تخزين البيانات والأمان ووظايف السيرفر',en:'Data storage, security and server functions'},{ar:'اختيار الألوان',en:'Choosing colours'},{ar:'الخطوط',en:'Typography'},{ar:'رسم الأيقونات',en:'Drawing icons'}],a:0,w:{ar:'الحاجات اللي مش بتشوفها في الموقع.',en:'The parts of a site you cannot see.'}},
+ {t:'multi',q:{ar:'أنهي من دول في نص الـ UX؟',en:'Which of these sit on the UX side?'},o:['User Research','Wireframes & Prototypes','Information Architecture','Typography'],a:[0,1,2],w:{ar:'Typography من نص الـ UI.',en:'Typography is on the UI side.'}},
+ {t:'multi',q:{ar:'أنهي من دول في نص الـ UI؟',en:'Which of these sit on the UI side?'},o:['Colours','Layouts','Typography','Scenarios'],a:[0,1,2],w:{ar:'Scenarios من نص الـ UX.',en:'Scenarios are on the UX side.'}},
+ {q:{ar:'صورة الطريق المرصوف والطريق الترابي المختصر بتعلّمنا إيه؟',en:'What does the paved path next to the worn dirt shortcut teach us?'},o:[{ar:'المستخدم بيمشي في الطريق اللي يريحه، والتصميم لازم يمشي ورا السلوك الحقيقي',en:'Users take the route that suits them; design should follow real behaviour'},{ar:'لازم نمنع الناس من المشي على الزرع',en:'We must stop people walking on grass'},{ar:'الطريق المرصوف دايمًا أحسن',en:'The paved path is always better'},{ar:'مالهاش علاقة بالتصميم',en:'It has nothing to do with design'}],a:0,w:{ar:'Design vs User Experience.',en:'Design vs user experience.'}},
+ {q:{ar:'إزازة الكاتشب المقلوبة مثال على:',en:'The upside-down ketchup bottle is an example of:'},o:[{ar:'UX أحسن',en:'Better UX'},{ar:'UI أحلى بس',en:'Prettier UI only'},{ar:'Back-end',en:'Back-end'},{ar:'Bug',en:'A bug'}],a:0,w:{ar:'اتصممت عشان الاستخدام يبقى أسهل.',en:'It was designed to be easier to use.'}}
+],
+usability:[
+ {q:{ar:'Usability مقياس لإيه؟',en:'What does usability measure?'},o:[{ar:'قدرة مستخدم معيّن في سياق معيّن يحقق هدف بكفاءة وفعالية ورضا',en:'How well a specific user in a specific context reaches a goal efficiently, effectively and with satisfaction'},{ar:'عدد الألوان في التصميم',en:'The number of colours in a design'},{ar:'سرعة السيرفر',en:'Server speed'},{ar:'عدد الصفحات',en:'The number of pages'}],a:0,w:{ar:'كفاءة + فعالية + رضا.',en:'Efficiency + effectiveness + satisfaction.'}},
+ {q:{ar:'إمتى المصممين بيقيسوا الـ Usability؟',en:'When do designers measure usability?'},o:[{ar:'في كل المراحل من الـ Wireframes للنسخة النهائية',en:'At every stage, from wireframes to the final version'},{ar:'بعد الإطلاق بس',en:'Only after launch'},{ar:'في الـ Wireframes بس',en:'Only at wireframes'},{ar:'مش بيقيسوها',en:'They don\'t'}],a:0,w:{ar:'كل ما بدري تكتشف المشكلة كل ما أرخص.',en:'The earlier you find a problem, the cheaper it is.'}},
+ {q:{ar:'براد الشاي اللي البزبوز بتاعه فوق الإيد مباشرة:',en:'A teapot whose spout sits right above the handle:'},o:[{ar:'Usability ضعيفة: هيصب على إيدك',en:'Poor usability: it pours onto your hand'},{ar:'تصميم ممتاز',en:'An excellent design'},{ar:'أسرع في الصب',en:'Faster to pour'},{ar:'مثال على Back-end',en:'A back-end example'}],a:0,w:{ar:'الشكل ممكن يبقى حلو والاستخدام مستحيل.',en:'It can look nice and still be unusable.'}},
+ {q:{ar:'باب عليه لوح مسطح من غير مقبض، المفروض:',en:'A door with a flat plate and no handle should be:'},o:[{ar:'تزقه',en:'Pushed'},{ar:'تشده',en:'Pulled'},{ar:'تلفه',en:'Turned'},{ar:'مقفول',en:'Locked'}],a:0,w:{ar:'مفيش حاجة تمسكها، فالطبيعي تزق.',en:'There\'s nothing to grip, so you push.'}},
+ {q:{ar:'باب عليه مقبض بارز تمسكه بإيدك بيقولك:',en:'A door with a handle you can grip tells you to:'},o:[{ar:'اسحب',en:'Pull'},{ar:'ادفع',en:'Push'},{ar:'لف',en:'Turn'},{ar:'اخبط',en:'Knock'}],a:0,w:{ar:'المقبض معمول عشان تشد.',en:'A handle is made for pulling.'}},
+ {q:{ar:'«باب نورمان» هو:',en:'A "Norman door" is:'},o:[{ar:'باب تصميمه بيقولك تعمل حاجة غير الصح',en:'A door whose design suggests the wrong action'},{ar:'باب أوتوماتيك',en:'An automatic door'},{ar:'باب من خشب',en:'A wooden door'},{ar:'باب طوارئ',en:'An emergency exit'}],a:0,w:{ar:'لو محتاج يافطة عشان تفهمه، يبقى التصميم فيه مشكلة.',en:'If it needs a sign to be understood, the design has a problem.'}},
+ {q:{ar:'أنهي نافذة حذف حساب أحسن؟',en:'Which delete-account dialog is better?'},o:[{ar:'القصيرة اللي فيها قايمة باللي هتخسره (9 كلمات)',en:'The short one listing what you\'ll lose (9 words)'},{ar:'الطويلة اللي فيها 25 كلمة',en:'The long one with 25 words'},{ar:'نافذة من غير كلام',en:'One with no text'},{ar:'الاتنين زي بعض',en:'They\'re the same'}],a:0,w:{ar:'سهل تقراها بسرعة وتفهم.',en:'Easy to scan and understand.'}},
+ {t:'tf',q:{ar:'أي منتج شكله حلو بيبقى سهل الاستخدام.',en:'Any product that looks good is easy to use.'},a:false,w:{ar:'زي الكوباية اللي حرفها متعرّج: شكلها مميز بس بتدلق.',en:'Like the cup with a wavy rim: it looks special but it spills.'}},
+ {q:{ar:'في مقارنة تطبيق الأسئلة، الشاشة الكويسة زوّدت إيه؟',en:'In the quiz-app comparison, what did the good screen add?'},o:[{ar:'شريط تقدّم وأيقونات واختيار واضح وزرار Continue',en:'A progress bar, icons, a clear selection and a Continue button'},{ar:'ألوان أكتر بس',en:'Just more colours'},{ar:'إعلانات',en:'Ads'},{ar:'أسئلة أكتر',en:'More questions'}],a:0,w:{ar:'كل إضافة بتجاوب على سؤال في دماغ المستخدم.',en:'Each addition answers a question in the user\'s head.'}}
+],
+factors:[
+ {t:'multi',q:{ar:'أنهي من دول من صفات الـ UX؟',en:'Which of these are UX attributes?'},o:['Useful','Usable','Findable','Expensive'],a:[0,1,2],w:{ar:'Expensive مش منهم.',en:'Expensive isn\'t one.'}},
+ {q:'Useful:',o:[{ar:'المحتوى أصلي وبيلبّي حاجة أو بيحل مشكلة',en:'Original content that meets a need or solves a problem'},{ar:'التصميم ملوّن',en:'A colourful design'},{ar:'الموقع سريع بس',en:'Only a fast site'},{ar:'فيه إعلانات',en:'It has ads'}],a:0,w:{ar:'أول سؤال: المنتج ده بيحل مشكلة حقيقية؟',en:'First question: does it solve a real problem?'}},
+ {q:'Findable:',o:[{ar:'المحتوى سهل تلاقيه جوه الموقع أو براه',en:'Content is easy to find inside or outside the site'},{ar:'الموقع ليه لوجو',en:'The site has a logo'},{ar:'السعر رخيص',en:'The price is low'},{ar:'فيه فيديو',en:'It has video'}],a:0,w:{ar:'بحث كويس وقوايم واضحة وظهور في جوجل.',en:'Good search, clear menus, visible on Google.'}},
+ {q:'Accessible:',o:[{ar:'متاح وسهل حتى للأشخاص ذوي الإعاقة',en:'Available and easy even for people with disabilities'},{ar:'متاح بالليل بس',en:'Only available at night'},{ar:'مجاني',en:'Free'},{ar:'بلغة واحدة',en:'In one language'}],a:0,w:{ar:'زي Alt text ودعم قارئات الشاشة.',en:'Like alt text and screen-reader support.'}},
+ {q:'Credible:',o:[{ar:'المستخدم يثق فيك ويصدّق المعلومات',en:'Users trust you and believe the information'},{ar:'التصميم فيه حركة',en:'The design moves'},{ar:'الموقع قديم',en:'The site is old'},{ar:'فيه ألعاب',en:'It has games'}],a:0,w:{ar:'الثقة بتيجي من الوضوح والصدق.',en:'Trust comes from clarity and honesty.'}},
+ {q:'Desirable:',o:[{ar:'الصور والهوية والعناصر البصرية بتثير مشاعر إيجابية وتقدير',en:'Images, identity and visuals spark positive feelings and appreciation'},{ar:'المنتج غالي',en:'The product is pricey'},{ar:'الموقع ليه تطبيق',en:'The site has an app'},{ar:'فيه خصومات',en:'It has discounts'}],a:0,w:{ar:'المستخدم «عايز» يستخدمه.',en:'Users "want" to use it.'}},
+ {q:{ar:'الخلية اللي في نص الـ Honeycomb:',en:'The cell in the centre of the honeycomb:'},o:['Valuable','Usable','Credible','Findable'],a:0,w:{ar:'لما الباقي يتحقق، المنتج بيبقى ليه قيمة.',en:'When the others are met, the product has value.'}},
+ {q:{ar:'تطبيق بتدوّر فيه على منتج موجود عندهم ومش بيطلعلك. أنهي صفة ضعيفة؟',en:'You search an app for a product it stocks and nothing comes up. Which attribute fails?'},o:['Findable','Desirable','Credible','Valuable'],a:0,w:{ar:'المحتوى موجود بس مش لاقيه.',en:'The content exists but you can\'t find it.'}},
+ {q:{ar:'إضافة Alt text للصور بتحسّن:',en:'Adding alt text to images improves:'},o:['Accessible','Desirable','Useful','Credible'],a:0,w:{ar:'قارئ الشاشة بيقرا الوصف للكفيف.',en:'Screen readers read it to blind users.'}}
+],
+web:[
+ {q:{ar:'الـ Web hosting هو:',en:'Web hosting is:'},o:[{ar:'خدمة بتنشر موقعك وتأجّرلك مساحة على سيرفر',en:'A service that publishes your site by renting you space on a server'},{ar:'برنامج تصميم',en:'A design program'},{ar:'لغة برمجة',en:'A programming language'},{ar:'متصفح',en:'A browser'}],a:0,w:{ar:'ملفات موقعك بتتحط على سيرفر حقيقي.',en:'Your site\'s files live on a physical server.'}},
+ {q:{ar:'الترتيب الصح لما تفتح موقع:',en:'The right order when you open a website:'},o:['User › Internet › Web server › Website files','Website files › User › Internet › Web server','Web server › User › Website files › Internet','Internet › Website files › User › Web server'],a:0,w:{ar:'وبعدها الملفات بترجع لك بنفس الطريق.',en:'Then the files travel back the same way.'}},
+ {q:'Server:',o:[{ar:'جهاز أو برنامج بيقدّم خدمات أو بيانات لأجهزة تانية عبر الشبكة',en:'A device or program that serves data to other devices over a network'},{ar:'شاشة',en:'A screen'},{ar:'كيبورد',en:'A keyboard'},{ar:'تطبيق موبايل',en:'A mobile app'}],a:0,w:{ar:'الأجهزة التانية اسمها Clients.',en:'The other devices are called clients.'}},
+ {q:'HTML:',o:[{ar:'لغة ترميز لبناء هيكل الصفحة',en:'A markup language that builds page structure'},{ar:'لغة تنسيق الألوان',en:'A styling language'},{ar:'قاعدة بيانات',en:'A database'},{ar:'برنامج تصميم',en:'A design program'}],a:0,w:{ar:'الهيكل: عناوين وفقرات وصور وأزرار.',en:'Structure: headings, paragraphs, images, buttons.'}},
+ {q:'CSS:',o:[{ar:'لغة تنسيق لتصميم مظهر الصفحة',en:'A style language that designs how a page looks'},{ar:'لغة لبناء الهيكل',en:'A structure language'},{ar:'سيرفر',en:'A server'},{ar:'نظام تشغيل',en:'An operating system'}],a:0,w:{ar:'الألوان والمسافات والخطوط.',en:'Colours, spacing and fonts.'}},
+ {q:{ar:'الفرونت إند مسؤول عن:',en:'Front-end developers control:'},o:[{ar:'كل اللي بتشوفه في الموقع',en:'Everything you see on a website'},{ar:'تخزين البيانات',en:'Data storage'},{ar:'أمان السيرفر',en:'Server security'},{ar:'الاستضافة',en:'Hosting'}],a:0,w:{ar:'والباك إند للي مش بتشوفه.',en:'Back-end handles what you can\'t see.'}},
+ {q:'Bug:',o:[{ar:'خطأ في البرنامج بيعمل نتايج غير متوقعة',en:'An error in a program causing unexpected results'},{ar:'ميزة جديدة',en:'A new feature'},{ar:'نوع خط',en:'A font'},{ar:'نوع سيرفر',en:'A type of server'}],a:0,w:{ar:'وتصليحه اسمه Debugging.',en:'Fixing it is called debugging.'}}
+],
+research:[
+ {q:{ar:'المقابلات بتتميز إنها:',en:'Interviews let you:'},o:[{ar:'أسئلة مفتوحة وعمق وفهم السياق',en:'Ask open questions, go deep and understand context'},{ar:'توصل لآلاف الناس في دقيقة',en:'Reach thousands of people in a minute'},{ar:'نتايجها أرقام بس',en:'Get only numbers'},{ar:'من غير أي أسئلة',en:'Skip questions'}],a:0,w:{ar:'بتفهم «ليه».',en:'You learn the "why".'}},
+ {q:{ar:'الاستبيان غالبًا:',en:'A survey usually has:'},o:[{ar:'أسئلة مغلقة لعدد أكبر من الناس وعمق أقل',en:'Closed questions, more people, less depth'},{ar:'أسئلة مفتوحة لشخص واحد',en:'Open questions for one person'},{ar:'ملاحظة المستخدم وهو بيشتغل',en:'Watching a user work'},{ar:'رسم Wireframe',en:'Drawing a wireframe'}],a:0,w:{ar:'كويس لـ «كام واحد».',en:'Good for "how many".'}},
+ {q:'Quantitative research:',o:[{ar:'بيعتمد على الأرقام والإحصائيات',en:'Relies on numbers and statistics'},{ar:'بيعتمد على الحكايات',en:'Relies on stories'},{ar:'رسم يدوي',en:'Hand sketching'},{ar:'تصميم الألوان',en:'Colour design'}],a:0,w:{ar:'بيقيس السلوك.',en:'It measures behaviour.'}},
+ {q:'Qualitative research:',o:[{ar:'بيعتمد على الملاحظات والتجارب لفهم الدوافع',en:'Relies on observation and experience to understand motives'},{ar:'جداول أرقام بس',en:'Only tables of numbers'},{ar:'كتابة كود',en:'Writing code'},{ar:'استضافة الموقع',en:'Hosting the site'}],a:0,w:{ar:'بيجاوب على «ليه».',en:'It answers "why".'}},
+ {q:'Open card sorting:',o:[{ar:'المستخدمين بيقسّموا الكروت ويسمّوا المجموعات بنفسهم',en:'Users group the cards and name the groups themselves'},{ar:'المجموعات جاهزة بأسماء محددة',en:'Groups are predefined'},{ar:'مفيش كروت',en:'There are no cards'},{ar:'استبيان أونلاين',en:'An online survey'}],a:0,w:{ar:'مثال: ميزات تطبيق بحرية التقسيم والتسمية.',en:'E.g. app features grouped and named freely.'}},
+ {q:'Closed card sorting:',o:[{ar:'المستخدمين بيحطوا الكروت في مجموعات محددة مسبقًا',en:'Users place cards into predefined groups'},{ar:'المستخدمين بيخترعوا المجموعات',en:'Users invent the groups'},{ar:'المصمم بيرتّب لوحده',en:'The designer sorts alone'},{ar:'بيرسموا الكروت',en:'They draw the cards'}],a:0,w:{ar:'زي «الملف الشخصي» و«الإعدادات».',en:'Like "Profile" and "Settings".'}},
+ {q:{ar:'الـ Card sorting بيحسّن إيه أساسًا؟',en:'Card sorting mainly improves:'},o:[{ar:'هيكلة المحتوى (Information Architecture)',en:'Content structure (information architecture)'},{ar:'سرعة السيرفر',en:'Server speed'},{ar:'الألوان',en:'Colours'},{ar:'اللوجو',en:'The logo'}],a:0,w:{ar:'المحتوى بيتنظم زي ما المستخدم بيفكر.',en:'Content gets organised the way users think.'}},
+ {q:{ar:'الـ Task flow لشراء منتج أونلاين:',en:'The task flow for buying online:'},o:[{ar:'البحث › إضافة للسلة › الدفع › تأكيد الطلب',en:'Search › Add to cart › Pay › Confirm order'},{ar:'الدفع › البحث › التأكيد › السلة',en:'Pay › Search › Confirm › Cart'},{ar:'التأكيد › الدفع › السلة › البحث',en:'Confirm › Pay › Cart › Search'},{ar:'السلة › التأكيد › البحث › الدفع',en:'Cart › Confirm › Search › Pay'}],a:0,w:{ar:'تسلسل منطقي لمهمة واحدة.',en:'One task in logical order.'}},
+ {q:{ar:'عايز تعرف ليه الناس بتسيب السلة من غير ما تشتري. تبدأ بـ:',en:'You want to know why people abandon their cart. Start with:'},o:[{ar:'مقابلات مع مستخدمين',en:'User interviews'},{ar:'تغيير اللوجو',en:'Changing the logo'},{ar:'زيادة الألوان',en:'Adding colours'},{ar:'شراء سيرفر أكبر',en:'Buying a bigger server'}],a:0,w:{ar:'«ليه» سؤال كيفي، والمقابلة بتجاوبه.',en:'"Why" is qualitative; interviews answer it.'}}
+],
+glossary:[
+ {q:'Wireframe:',o:[{ar:'نموذج مبدئي بسيط بيوضّح هيكل الصفحة من غير تفاصيل تصميم',en:'A simple first model of page structure without design detail'},{ar:'التصميم النهائي الملوّن',en:'The final colourful design'},{ar:'كود الموقع',en:'The site\'s code'},{ar:'السيرفر',en:'The server'}],a:0,w:{ar:'هيكل بس.',en:'Structure only.'}},
+ {q:'Low Fidelity:',o:[{ar:'تصميم بسيط جدًا لعرض الأفكار (أبيض وأسود أو رسم يدوي)',en:'A very simple design to show ideas (black and white or hand-drawn)'},{ar:'تصميم يشبه المنتج النهائي',en:'A design that looks like the final product'},{ar:'فيديو',en:'A video'},{ar:'استبيان',en:'A survey'}],a:0,w:{ar:'والعكس High Fidelity.',en:'The opposite is high fidelity.'}},
+ {q:'MVP:',o:[{ar:'نسخة أولية فيها أقل مزايا أساسية عشان تطلق بسرعة وتجمع آراء',en:'A first version with the minimum core features to launch fast and collect feedback'},{ar:'أحسن موظف في الشركة',en:'The best employee'},{ar:'النسخة الأخيرة الكاملة',en:'The final complete version'},{ar:'نوع خط',en:'A font'}],a:0,w:{ar:'Minimum Viable Product.',en:'Minimum viable product.'}},
+ {q:'Prototype:',o:[{ar:'نموذج تجريبي لاختبار الفكرة قبل التطوير الفعلي، تفاعلي أو ثابت',en:'A trial model to test the idea before real development, interactive or static'},{ar:'المنتج بعد الإطلاق',en:'The product after launch'},{ar:'Bug',en:'A bug'},{ar:'نظام تشغيل',en:'An operating system'}],a:0,w:{ar:'بنجرّب قبل ما نبني.',en:'Test before you build.'}},
+ {q:'Responsive:',o:[{ar:'التصميم بيتكيّف مع أحجام الشاشات المختلفة',en:'The design adapts to different screen sizes'},{ar:'الموقع بيرد على الإيميلات',en:'The site answers emails'},{ar:'التصميم ملوّن',en:'The design is colourful'},{ar:'السيرفر سريع',en:'The server is fast'}],a:0,w:{ar:'كمبيوتر وتابلت وموبايل.',en:'Desktop, tablet and phone.'}},
+ {q:'CX (Customer Experience):',o:[{ar:'التجربة الكاملة للعميل مع الشركة في كل نقاط التفاعل',en:'The customer\'s whole experience with a company across every touchpoint'},{ar:'تجربة شاشة واحدة',en:'One screen\'s experience'},{ar:'كود CSS',en:'CSS code'},{ar:'نوع سيرفر',en:'A server type'}],a:0,w:{ar:'أوسع من UX: من الإعلان لخدمة العملاء.',en:'Wider than UX: from ads to customer service.'}},
+ {q:'User Flow:',o:[{ar:'المسار أو الخطوات اللي المستخدم بيمشيها جوه المنتج عشان يوصل لهدف',en:'The path or steps a user follows inside a product to reach a goal'},{ar:'سرعة الإنترنت',en:'Internet speed'},{ar:'عدد المستخدمين',en:'Number of users'},{ar:'لون الأزرار',en:'Button colour'}],a:0,w:{ar:'هتّرسمه في مهمة وقت الابتكار.',en:'You\'ll draw one in the innovation task.'}},
+ {q:{ar:'نظام iOS من تطوير:',en:'iOS is developed by:'},o:['Apple','Google','Samsung','Microsoft'],a:0,w:{ar:'وأندرويد من جوجل وبيشتغل على أجهزة شركات كتير.',en:'Android is Google\'s and runs on many makers\' devices.'}},
+ {q:'Sketching:',o:[{ar:'رسم مبدئي يدوي أو رقمي لتوضيح الفكرة قبل التنفيذ',en:'An early hand or digital drawing to show an idea before building'},{ar:'كتابة الكود',en:'Writing code'},{ar:'التصميم النهائي',en:'The final design'},{ar:'استبيان',en:'A survey'}],a:0,w:{ar:'أسرع طريقة تجرب بيها فكرة.',en:'The quickest way to try an idea.'}}
+]};
+
+/* ---------- language ---------- */
+const UI={check:{ar:'صحّح إجاباتي',en:'Check my answers'},reset:{ar:'إعادة',en:'Reset'},qs:{ar:'سؤال',en:'questions'},pass60:{ar:'النجاح من 60٪',en:'pass mark 60%'},best:{ar:'أعلى نتيجة ليك',en:'your best'},
+ quizTitle:{ar:'اختبار الجزء',en:'Part quiz'},mc:{ar:'اختيار من متعدد',en:'Multiple choice'},tf:{ar:'صح أم خطأ',en:'True or false'},multi:{ar:'اختار كل الإجابات الصحيحة',en:'Select all that apply'},
+ T:{ar:'صح',en:'True'},F:{ar:'خطأ',en:'False'},right:{ar:'✓ صح. ',en:'✓ Correct. '},wrong:{ar:'✗ ',en:'✗ '},score:{ar:'نتيجتك',en:'Your score'},of:{ar:'من',en:'of'},
+ missing:{ar:' (فيه أسئلة ما جاوبتش عليها)',en:' (some questions unanswered)'},passed:{ar:' · ناجح ✓',en:' · Passed ✓'},failed:{ar:' · راجع الجزء وجرّب تاني',en:' · Review the part and try again'},
+ newFinal:{ar:'اختبار جديد (أسئلة مختلفة)',en:'New exam (different questions)'},done:{ar:'✓ خلّصته',en:'✓ Done'},tried:{ar:'اختبرت',en:'Tried'},notyet:{ar:'لسه',en:'Not yet'},part:{ar:'الجزء',en:'Part'}};
+function applyLang(){
+  ROOT.dataset.lang=LANG;ROOT.lang=LANG;ROOT.dir=LANG==='ar'?'rtl':'ltr';document.documentElement.lang=LANG;
+  $('langBtn').textContent=LANG==='ar'?'English':'العربية';
+  document.querySelectorAll('[data-ph-ar]').forEach(i=>i.placeholder=i.dataset['ph'+(LANG==='ar'?'Ar':'En')]);
+  renderAll();setTitle(current);
+}
+$('langBtn').addEventListener('click',()=>{LANG=LANG==='ar'?'en':'ar';S.lang=LANG;save();applyLang();});
+
+/* ---------- progress + rail ---------- */
+function renderRail(){
+  $('railParts').innerHTML=PARTS.map((p,i)=>'<li><a href="#'+p.v+'" data-v="'+p.v+'" data-p="'+p.id+'"><span class="n">'+(i+1)+'</span><span><span class="long">'+esc(tr(p.t))+'</span><span class="short">'+esc(p.s)+'</span></span><span class="ok">✓</span></a></li>').join('');
+  $('partCards').innerHTML=PARTS.map((p,i)=>'<a class="pcard" href="#'+p.v+'" data-p="'+p.id+'"><span class="pn">Part '+(i+1)+'</span><b>'+esc(tr(p.t))+'</b><span class="st"></span></a>').join('');
+  markRail();
+}
+function updateProgress(){
+  const done=PARTS.filter(p=>partDone(p.id)).length,tot=PARTS.length;
+  ['pDone','pDoneMini'].forEach(i=>$(i).textContent=done);['pTot','pTotMini'].forEach(i=>$(i).textContent=tot);
+  ['pBar','pBarMini'].forEach(i=>$(i).style.width=(done/tot*100)+'%');
+  document.querySelectorAll('#railParts a[data-p]').forEach(a=>a.classList.toggle('done',partDone(a.dataset.p)));
+  document.querySelectorAll('.pcard[data-p]').forEach(c=>{const id=c.dataset.p,ok=partDone(id),r=S.quiz[id];c.classList.toggle('done',ok);
+    c.querySelector('.st').textContent=ok?tr(UI.done):(r?tr(UI.tried)+' '+r.best+'/'+r.total:tr(UI.notyet));});
+  const fl=document.querySelector('.final-link');if(fl)fl.classList.toggle('done',!!(S.final&&S.final.score/S.final.total>=0.7));
+  const next=PARTS.find(p=>!partDone(p.id));$('resumeBtn').href='#'+(next?next.v:'final');
+}
+
+/* ---------- quiz engine ---------- */
+function optsOf(q){return q.t==='tf'?[UI.T,UI.F]:q.o;}
+function correctSet(q){return q.t==='tf'?[q.a?0:1]:(q.t==='multi'?q.a:[q.a]);}
+function mixQ(q){if(q.t==='tf')return q;const perm=shuffle(q.o.map((_,i)=>i));
+  return Object.assign({},q,{o:perm.map(i=>q.o[i]),a:q.t==='multi'?q.a.map(x=>perm.indexOf(x)):perm.indexOf(q.a)});}
+function renderQuiz(box,qs0,id,onDone){
+  const qs=qs0.map(mixQ);
+  box.innerHTML='';
+  qs.forEach((q,i)=>{const d=document.createElement('div');d.className='q';const type=q.t||'mc',inp=type==='multi'?'checkbox':'radio';
+    d.innerHTML='<div class="qt"><span class="qn">'+(i+1)+'.</span>'+esc(tr(q.q))+'</div><div class="qtype">'+esc(tr(UI[type]))+'</div><div class="opts'+(type==='tf'?' tf':'')+'">'+
+      optsOf(q).map((o,j)=>'<label><input type="'+inp+'" name="'+id+'-'+i+'" id="'+id+'-'+i+'-'+j+'" value="'+j+'"><span>'+esc(tr(o))+'</span></label>').join('')+'</div><div class="why" hidden></div>';
+    box.appendChild(d);});
+  const bar=document.createElement('div');bar.className='btns';
+  bar.innerHTML='<button type="button" class="btn">'+esc(tr(UI.check))+'</button><button type="button" class="btn ghost">'+esc(tr(UI.reset))+'</button><span class="score" aria-live="polite"></span>';
+  box.appendChild(bar);
+  const [check,reset]=bar.querySelectorAll('button'),out=bar.querySelector('.score');
+  check.addEventListener('click',()=>{let score=0,answered=0;
+    box.querySelectorAll('.q').forEach((d,i)=>{const q=qs[i],good=correctSet(q),picked=[...d.querySelectorAll('input:checked')].map(x=>+x.value);
+      if(picked.length)answered++;const ok=picked.length===good.length&&picked.every(v=>good.includes(v));if(ok)score++;
+      d.querySelectorAll('label').forEach((l,j)=>{l.classList.remove('right','wrong');if(good.includes(j))l.classList.add('right');else if(picked.includes(j))l.classList.add('wrong');});
+      const w=d.querySelector('.why');w.hidden=false;w.textContent=(ok?tr(UI.right):tr(UI.wrong))+tr(q.w);});
+    const pct=score/qs.length,pm=id==='fin'?0.7:PASS;out.className='score '+(pct>=pm?'pass':'fail');
+    out.textContent=tr(UI.score)+': '+score+' '+tr(UI.of)+' '+qs.length+(answered<qs.length?tr(UI.missing):'')+(pct>=pm?tr(UI.passed):tr(UI.failed));
+    onDone&&onDone(score,qs.length);});
+  reset.addEventListener('click',()=>{box.querySelectorAll('input').forEach(i=>i.checked=false);box.querySelectorAll('label').forEach(l=>l.classList.remove('right','wrong'));box.querySelectorAll('.why').forEach(w=>w.hidden=true);out.textContent='';});
+  return bar;
+}
+function renderQuizzes(){
+  document.querySelectorAll('.quiz[data-quiz]').forEach(el=>{const id=el.dataset.quiz,qs=QUIZ[id];el.innerHTML='';
+    const head=document.createElement('div');head.className='sec-title';
+    const meta=()=>qs.length+' '+tr(UI.qs)+' · '+tr(UI.pass60)+(S.quiz[id]?' · '+tr(UI.best)+': '+S.quiz[id].best+'/'+S.quiz[id].total:'');
+    head.innerHTML='<h3>'+esc(tr(UI.quizTitle))+'</h3><span class="meta"></span>';head.querySelector('.meta').textContent=meta();
+    const body=document.createElement('div');body.style.cssText='display:flex;flex-direction:column;gap:14px';el.append(head,body);
+    renderQuiz(body,qs,'q-'+id,(s,t)=>{const p=S.quiz[id];S.quiz[id]={best:Math.max(s,p?p.best:0),total:t};save();updateProgress();head.querySelector('.meta').textContent=meta();});});
+}
+let FINAL=null;
+function startFinal(fresh){
+  if(fresh||!FINAL){const pool=[];Object.keys(QUIZ).forEach(k=>shuffle(QUIZ[k].slice()).slice(0,2).forEach(q=>pool.push(q)));FINAL=shuffle(pool);}
+  const box=$('finalBox');box.innerHTML='';const body=document.createElement('div');body.style.cssText='display:flex;flex-direction:column;gap:14px';
+  const cert=document.createElement('div');cert.hidden=true;box.append(body,cert);
+  const bar=renderQuiz(body,FINAL,'fin',(s,t)=>{const pct=Math.round(s/t*100);const prev=S.final;if(!prev||s/t>prev.score/prev.total)S.final={score:s,total:t};save();updateProgress();cert.hidden=false;
+    if(pct>=70){cert.className='cert';cert.innerHTML=LANG==='ar'?'<h3>مبروك! نجحت في اختبار السيشن الأولى بنسبة '+pct+'٪</h3><p>انت دلوقتي فاهم الفرق بين UI و UX، وجاهز للسيشن الجاية.</p>':'<h3>Congratulations! You passed the Session 1 exam with '+pct+'%</h3><p>You now know the difference between UI and UX and are ready for the next session.</p>';}
+    else{cert.className='warnb';cert.innerHTML=LANG==='ar'?'<p>نتيجتك '+pct+'٪ والنجاح من 70٪. راجع الأسئلة اللي غلطت فيها وارجع لأجزائها.</p>':'<p>You scored '+pct+'%. The pass mark is 70%. Review the questions you missed and revisit their parts.</p>';}});
+  const again=document.createElement('button');again.type='button';again.className='btn ghost';again.textContent=tr(UI.newFinal);again.addEventListener('click',()=>startFinal(true));bar.appendChild(again);
+}
+
+/* ---------- views ---------- */
+const VIEWS=[...document.querySelectorAll('.view')].map(v=>v.dataset.view);
+let current='home';
+function setTitle(v){const el=document.querySelector('.view[data-view="'+v+'"]');document.title=(el&&el.dataset['title'+(LANG==='ar'?'Ar':'En')])||'UI/UX Course';}
+function markRail(){document.querySelectorAll('.rail a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===current));}
+function show(v){if(!VIEWS.includes(v))v='home';current=v;
+  document.querySelectorAll('.view').forEach(s=>s.hidden=s.dataset.view!==v);markRail();
+  const on=document.querySelector('.rail a.on');if(on&&window.innerWidth<=900)on.scrollIntoView({block:'nearest',inline:'center'});
+  window.scrollTo(0,0);setTitle(v);}
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ---------- part 1 ---------- */
+const DSG=[['Interaction designer','Visual designer'],['Charts the user pathway','Chooses color and typography'],['Plans information architecture','Plans visual aesthetic'],['Expert in wireframes, prototypes and research','Expert in mockups, graphics and layouts']];
+const SORT=[['Colours','ui'],['Typography','ui'],['Layouts','ui'],['Visual Design','ui'],['Buttons & icons','ui'],['Graphic design','ui'],['User Research','ux'],['Wireframes & Prototypes','ux'],['Information Architecture','ux'],['Scenarios','ux'],['Interaction Design','ux'],['User Flow','ux']];
+function renderSort(){
+  $('sortList').innerHTML=SORT.map((s,i)=>'<div class="sitem" data-i="'+i+'"><span class="lat">'+esc(s[0])+'</span><button type="button" data-v="ui" aria-pressed="false">UI</button><button type="button" data-v="ux" aria-pressed="false">UX</button></div>').join('');
+  syncSort();
+}
+function syncSort(){document.querySelectorAll('#sortList .sitem').forEach(r=>{const v=S.sort[r.dataset.i];r.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false');});});}
+$('sortList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.sitem');S.sort[r.dataset.i]=b.dataset.v;save();r.classList.remove('right','wrong');syncSort();});
+$('sortCheck').addEventListener('click',()=>{let ok=0;document.querySelectorAll('#sortList .sitem').forEach(r=>{const i=+r.dataset.i,good=S.sort[i]===SORT[i][1];if(good)ok++;r.classList.toggle('right',good);r.classList.toggle('wrong',!good);});
+  const o=$('sortOut');o.className='score '+(ok>=10?'pass':'fail');o.textContent=ok+' / '+SORT.length+(ok===SORT.length?(LANG==='ar'?' · ممتاز! 🎯':' · Perfect! 🎯'):(LANG==='ar'?' · الأخضر صح والأحمر غلط':' · green is right, red is wrong'));});
+$('sortReset').addEventListener('click',()=>{S.sort={};save();document.querySelectorAll('#sortList .sitem').forEach(r=>r.classList.remove('right','wrong'));$('sortOut').textContent='';syncSort();});
+const EXAMPLES=[
+ ['path',{ar:'Design ضد User Experience',en:'Design vs user experience'},{ar:'المصمم عمل الطريق المرصوف، بس الناس عملت طريقها الترابي المختصر بنفسها. التجربة الحقيقية هي اللي المستخدم بيعمله فعلًا، مش اللي إحنا متخيّلينه.',en:'The designer built the paved path, but people made their own dirt shortcut. Real experience is what users actually do, not what we imagine.'}],
+ ['uxui-app',{ar:'من الهيكل للتصميم النهائي',en:'From structure to final design'},{ar:'الشمال Wireframe رمادي بيرتّب المحتوى (شغل UX)، واليمين نفس الشاشة بعد الصور والألوان والخطوط (شغل UI).',en:'Left: a grey wireframe that arranges content (UX work). Right: the same screen with photos, colour and type (UI work).'}],
+ ['profile-app',{ar:'نفس المحتوى، شكلين',en:'Same content, two looks'},{ar:'صفحتين بروفايل لنفس الشخص. قارن: أنهي واحدة بتوصلك للمعلومة أسرع؟ وأنهي شكلها أحلى؟',en:'Two profile screens for the same person. Compare: which gets you to the information faster, and which looks better?'}],
+ ['car-dash',{ar:'UI في العربية',en:'UI in the car'},{ar:'شاشات التابلوه دي UI: أرقام وأيقونات وألوان لازم تتقري في ثانية وانت سايق.',en:'These dashboard screens are UI: numbers, icons and colours that must be read in a second while driving.'}],
+ ['car-touch',{ar:'لمس وانت سايق',en:'Touch while driving'},{ar:'التجربة هنا أهم من الشكل: الزرار لازم يكون كبير وقريب عشان عينك ما تسيبش الطريق.',en:'Experience beats looks here: buttons must be big and close so your eyes stay on the road.'}],
+ ['car-app',{ar:'UX for Connected Car',en:'UX for a connected car'},{ar:'تطبيق موبايل بيتحكم في العربية: التجربة ممتدة من الموبايل للشاشة اللي جوه العربية.',en:'A phone app that controls the car: the experience runs from the phone to the screen inside the car.'}]
+];
+function renderEx(){$('exGal').innerHTML=EXAMPLES.map(e=>'<figure class="fig card"><div class="art" style="background:#fff"><img src="img/'+e[0]+'.webp" alt="" loading="lazy"></div><b>'+esc(tr(e[1]))+'</b><figcaption>'+esc(tr(e[2]))+'</figcaption></figure>').join('');
+  $('dsgTable').innerHTML=DSG.map(r=>'<tr><td class="lat">'+r[0]+'</td><td class="lat">'+r[1]+'</td></tr>').join('');}
+
+/* ---------- polls (shared counts) ---------- */
+const POLL_OPTS={ketchup:{glass:{ar:'الإزازة الزجاج',en:'Glass bottle'},squeeze:{ar:'الإزازة المقلوبة',en:'Squeeze bottle'}}};
+const PC={ketchup:null,products:null};
+function renderPollRes(box,counts,opts,mine){
+  box.innerHTML='';const h=document.createElement('div');h.className='rh';
+  if(counts){const total=Object.values(counts).reduce((a,b)=>a+b,0);
+    h.innerHTML='<span>'+(LANG==='ar'?'رأي الدفعة':'Class results')+'</span><span class="lat">'+total+' '+(LANG==='ar'?'صوت':'votes')+'</span>';box.append(h);
+    Object.keys(opts).forEach(k=>{const c=counts[k]||0,pct=total?Math.round(c/total*100):0;const r=document.createElement('div');r.className='rrow'+(k===mine?' me':'');
+      const l=document.createElement('span');l.textContent=tr(opts[k])+(k===mine?(LANG==='ar'?' (صوتك)':' (you)'):'');
+      const b=document.createElement('span');b.className='rbar';b.innerHTML='<i style="width:'+pct+'%"></i>';const p=document.createElement('span');p.className='pc';p.textContent=pct+'%';r.append(l,b,p);box.append(r);});
+  }else{h.textContent=(LANG==='ar'?'اخترت: ':'You chose: ')+tr(opts[mine]);box.append(h);const n=document.createElement('small');n.style.color='var(--muted)';n.textContent=LANG==='ar'?'نتيجة الدفعة بتظهر لما تفتح الكورس من الرابط الرسمي وانت مسجل دخول.':'Class results appear when you open the course from its official link while signed in.';box.append(n);}
+}
+function renderKetchup(){const mine=S.polls.ketchup;document.querySelectorAll('[data-poll="ketchup"] button').forEach(b=>{b.classList.toggle('on',b.dataset.v===mine);b.setAttribute('aria-pressed',b.dataset.v===mine?'true':'false');});
+  const box=$('res-ketchup');box.hidden=!mine;$('ketchupLesson').hidden=!mine;if(mine)renderPollRes(box,PC.ketchup,POLL_OPTS.ketchup,mine);}
+document.querySelectorAll('[data-poll="ketchup"] button').forEach(b=>b.addEventListener('click',()=>{S.polls.ketchup=b.dataset.v;save();renderKetchup();writeVote('poll-ketchup',{v:b.dataset.v});}));
+
+/* ---------- part 2: products + doors ---------- */
+const PRODS=[
+ {id:'teapot',img:'p-teapot',v:'bad',t:{ar:'براد شاي',en:'A teapot'},a:{ar:'البزبوز طالع من نفس ناحية الإيد وفوقها. أول ما تميل عشان تصب، الشاي السخن هينزل على إيدك. شكله فني بس مستحيل يتستخدم.',en:'The spout rises on the same side as the handle, right above it. Tilt it to pour and hot tea runs onto your hand. Artistic, but unusable.'}},
+ {id:'can',img:'p-can',v:'bad',t:{ar:'رشّاشة مية',en:'A watering can'},a:{ar:'البزبوز راجع يصب جوه الرشاشة نفسها، فالمية عمرها ما هتوصل للزرع. المنتج مش بيحقق هدفه الأساسي.',en:'The spout curves back to pour into the can itself, so water never reaches the plants. It fails its one job.'}},
+ {id:'catmug',img:'p-catmug',v:'mid',t:{ar:'مج على شكل قطة',en:'A cat-shaped mug'},a:{ar:'Desirable جدًا وشكله يفرّح، بس الودان اللي على الحرف ممكن تخبط في مناخيرك وانت بتشرب، وصعب تتغسل. الجمال لوحده مش كفاية.',en:'Very desirable and fun, but the ears on the rim can bump your nose while you drink and are hard to wash. Beauty alone isn\'t enough.'}},
+ {id:'splash',img:'p-splash',v:'bad',t:{ar:'فنجان حرفه متعرّج',en:'A cup with a splash-shaped rim'},a:{ar:'الحرف المتعرّج مالوش مكان مريح لبُقّك، والقهوة هتدلق من بين الفتحات. شكل مميز على حساب الاستخدام.',en:'The wavy rim has nowhere comfortable for your lips, and coffee spills between the points. A striking look at the cost of use.'}},
+ {id:'cup',img:'p-cup',v:'good',t:{ar:'مج عادي',en:'A plain mug'},a:{ar:'بسيط: إيد مريحة، حرف ناعم، ثابت على الترابيزة. محدش بيفكر وهو بيستخدمه، وده بالظبط معنى Usability كويسة.',en:'Simple: a comfy handle, smooth rim, stable on the table. Nobody has to think while using it, which is exactly what good usability means.'}}
+];
+const PV={good:{ar:'👍 سهل الاستخدام',en:'👍 Easy to use'},bad:{ar:'👎 صعب الاستخدام',en:'👎 Hard to use'}};
+function renderProds(){
+  $('prods').innerHTML=PRODS.map(p=>{const mine=S.prod[p.id];let cnt='';
+    if(mine&&PC.products){const c=PC.products[p.id]||{good:0,bad:0},tot=(c.good||0)+(c.bad||0);if(tot)cnt='<div class="cnt">'+esc(LANG==='ar'?'الدفعة: ':'Class: ')+'<span class="lat">'+Math.round((c.good||0)/tot*100)+'%</span> 👍 · <span class="lat">'+Math.round((c.bad||0)/tot*100)+'%</span> 👎 ('+tot+')</div>';}
+    return '<div class="prod"><div class="ph"><img src="img/'+p.img+'.webp" alt="'+esc(tr(p.t))+'" loading="lazy"></div><div class="body"><span class="q">'+esc(tr(p.t))+'</span>'+
+      '<div class="poll">'+Object.keys(PV).map(k=>'<button type="button" data-prod="'+p.id+'" data-v="'+k+'" class="'+(mine===k?'on':'')+'" aria-pressed="'+(mine===k)+'">'+esc(tr(PV[k]))+'</button>').join('')+'</div>'+
+      (mine?'<div class="ans '+p.v+'">'+esc(tr(p.a))+'</div>'+cnt:'')+'</div></div>';}).join('');
+}
+$('prods').addEventListener('click',e=>{const b=e.target.closest('button[data-prod]');if(!b)return;S.prod[b.dataset.prod]=b.dataset.v;save();renderProds();writeVote('poll-products',{votes:Object.assign({},S.prod)});});
+const DOORS=[{k:'push',svg:'<rect x="20" y="8" width="80" height="150" rx="3" fill="#c9d3df" stroke="#141414" stroke-width="3"/><rect x="72" y="70" width="18" height="34" rx="2" fill="#8a96a5" stroke="#141414" stroke-width="2"/>'},
+ {k:'pull',svg:'<rect x="20" y="8" width="80" height="150" rx="3" fill="#c9d3df" stroke="#141414" stroke-width="3"/><path d="M80 62v44" stroke="#141414" stroke-width="7" stroke-linecap="round"/><path d="M80 62h-8M80 106h-8" stroke="#141414" stroke-width="4"/>'},
+ {k:'turn',svg:'<rect x="20" y="8" width="80" height="150" rx="3" fill="#c9d3df" stroke="#141414" stroke-width="3"/><circle cx="82" cy="86" r="9" fill="#d9a441" stroke="#141414" stroke-width="2.5"/>'}];
+const DA={push:{ar:'ادفع (Push)',en:'Push'},pull:{ar:'اسحب (Pull)',en:'Pull'},turn:{ar:'لف (Turn)',en:'Turn'}};
+const DWHY={push:{ar:'لوح مسطح: مفيش حاجة تمسكها، فبتزق.',en:'Flat plate: nothing to grip, so you push.'},pull:{ar:'مقبض بارز: إيدك بتمسكه وتشد.',en:'A bar handle: your hand grabs it and pulls.'},turn:{ar:'أوكرة مدورة: بتلفها قبل ما تفتح.',en:'A round knob: you turn it before opening.'}};
+let doorPick={};
+function renderDoors(){$('doors').innerHTML=DOORS.map((d,i)=>'<div class="door" data-i="'+i+'"><svg viewBox="0 0 120 166" aria-hidden="true">'+d.svg+'</svg><select aria-label="Door '+(i+1)+'"><option value="">'+(LANG==='ar'?'اختار…':'Choose…')+'</option>'+Object.keys(DA).map(k=>'<option value="'+k+'"'+(doorPick[i]===k?' selected':'')+'>'+esc(tr(DA[k]))+'</option>').join('')+'</select><div class="msg"></div></div>').join('');}
+$('doors').addEventListener('change',e=>{const s=e.target.closest('select');if(s){doorPick[s.closest('.door').dataset.i]=s.value;}});
+$('doorCheck').addEventListener('click',()=>{let ok=0;document.querySelectorAll('#doors .door').forEach(d=>{const i=+d.dataset.i,good=doorPick[i]===DOORS[i].k;if(good)ok++;d.classList.toggle('right',good);d.classList.toggle('wrong',!good);d.querySelector('.msg').textContent=tr(DWHY[DOORS[i].k]);});
+  const o=$('doorOut');o.className='score '+(ok===3?'pass':'fail');o.textContent=ok+' / 3'+(ok===3?(LANG==='ar'?' · التصميم بيتكلم لوحده 👌':' · The design speaks for itself 👌'):'');});
+
+/* ---------- part 3: honeycomb + rating ---------- */
+const HC=[
+ {k:'valuable',x:0,y:0,c:'#6B7280',ar:'المنتج لازم يقدّم قيمة للمستخدم وللبيزنس. ده نتيجة إنك تحقق باقي الصفات.',en:'The product must deliver value to users and to the business. It is the result of meeting the other attributes.',exa:'تطبيق بنك بيوفّرلك مشوار الفرع: قيمة واضحة.',exe:'A banking app that saves you a trip to the branch: clear value.'},
+ {k:'useful',x:0,y:-90,c:'#D88A1B',ar:'لازم يكون المحتوى أصلي ويلبّي حاجة أو يحل مشكلة.',en:'Content must be original and meet a need or solve a problem.',exa:'تطبيق مواعيد المترو بيحل مشكلة الانتظار.',exe:'A metro timetable app solves the waiting problem.'},
+ {k:'desirable',x:78,y:-45,c:'#C9A227',ar:'العناصر البصرية زي الصور والهوية والعلامة التجارية لازم تثير مشاعر إيجابية وتقدير.',en:'Visual elements like images, identity and brand should spark positive feelings and appreciation.',exa:'لوجو وألوان وحركة لطيفة تخليك عايز تفتح التطبيق.',exe:'A logo, colours and gentle motion that make you want to open the app.'},
+ {k:'accessible',x:78,y:45,c:'#7C4DCC',ar:'المحتوى لازم يكون متاح وسهل الوصول حتى للأشخاص ذوي الإعاقة.',en:'Content must be available and easy to reach, including for people with disabilities.',exa:'نص بديل للصور، تباين ألوان واضح، والتنقل بالكيبورد.',exe:'Alt text for images, clear colour contrast and keyboard navigation.'},
+ {k:'credible',x:0,y:90,c:'#B08850',ar:'المستخدم لازم يثق فيك ويصدّق المعلومات اللي بتقدّمها.',en:'Users must trust you and believe the information you give.',exa:'أسعار واضحة من غير رسوم مخفية، وتقييمات حقيقية.',exe:'Clear prices with no hidden fees, and real reviews.'},
+ {k:'findable',x:-78,y:45,c:'#D9532B',ar:'المحتوى لازم يكون سهل العثور عليه سواء داخل الموقع أو خارجه.',en:'Content must be easy to find, inside or outside the site.',exa:'بحث بيفهم الأخطاء الإملائية وقوايم واضحة.',exe:'Search that forgives typos and clear menus.'},
+ {k:'usable',x:-78,y:-45,c:'#2F6FD0',ar:'الموقع أو المنتج لازم يكون سهل الاستخدام.',en:'The site or product must be easy to use.',exa:'تحويل فلوس في 3 خطوات بدل 10.',exe:'Sending money in 3 steps instead of 10.'}
+];
+let hcK='valuable';
+function hexPath(r){let d='';for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-30);d+=(i?'L':'M')+(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1);}return d+'Z';}
+function renderHC(){
+  const p=hexPath(50);
+  $('hcSvg').innerHTML=HC.map(h=>'<g class="hx'+(h.k===hcK?' on':'')+'" data-k="'+h.k+'" transform="translate('+h.x+' '+h.y+')" tabindex="0" role="button" aria-label="'+h.k+'"><path d="'+p+'" fill="'+h.c+'"/><text text-anchor="middle" dy="5">'+h.k+'</text></g>').join('');
+  const h=HC.find(x=>x.k===hcK);
+  $('hcInfo').innerHTML='<span class="en" style="color:'+h.c+'">'+h.k[0].toUpperCase()+h.k.slice(1)+'</span><p>'+esc(LANG==='ar'?h.ar:h.en)+'</p><div class="example"><b>'+(LANG==='ar'?'مثال':'Example')+'</b><span>'+esc(LANG==='ar'?h.exa:h.exe)+'</span></div>';
+}
+function pickHC(k){hcK=k;renderHC();}
+$('hcSvg').addEventListener('click',e=>{const g=e.target.closest('.hx');if(g)pickHC(g.dataset.k);});
+$('hcSvg').addEventListener('keydown',e=>{const g=e.target.closest('.hx');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickHC(g.dataset.k);const n=$('hcSvg').querySelector('[data-k="'+g.dataset.k+'"]');if(n)n.focus();}});
+const RK=['useful','usable','desirable','findable','accessible','credible'];
+function renderRate(){S.rate=S.rate||{};$('rateApp').value=S.rate.app||'';
+  $('rateRows').innerHTML=RK.map(k=>'<div class="rrng"><label for="rt-'+k+'" class="lat" style="text-transform:capitalize">'+k+'</label><input type="range" id="rt-'+k+'" min="1" max="5" step="1" value="'+(S.rate[k]||3)+'" data-k="'+k+'"><b id="rv-'+k+'">'+(S.rate[k]||3)+'</b></div>').join('');calcRate();}
+function calcRate(){const v=RK.map(k=>+(S.rate[k]||3)),avg=v.reduce((a,b)=>a+b,0)/v.length,min=Math.min(...v),weak=RK.filter((k,i)=>v[i]===min);
+  const o=$('rateOut'),app=(S.rate.app||'').trim()||(LANG==='ar'?'التطبيق':'The app');
+  o.className='verdict '+(avg>=4?'good':(avg>=3?'mid':'bad'));
+  o.textContent=app+' · Valuable ≈ '+avg.toFixed(1)+' / 5 · '+(LANG==='ar'?'أضعف نقطة: ':'Weakest: ')+weak.join(', ')+(LANG==='ar'?'. فكّر: لو انت المصمم، هتحسّنها إزاي؟':'. If you were the designer, how would you fix it?');}
+$('rateRows').addEventListener('input',e=>{const i=e.target.closest('input[data-k]');if(!i)return;S.rate[i.dataset.k]=+i.value;$('rv-'+i.dataset.k).textContent=i.value;save();calcRate();});
+$('rateApp').addEventListener('input',()=>{S.rate.app=$('rateApp').value;save();calcRate();});
+
+/* ---------- part 4: request flow ---------- */
+const FN=[['Website users','<svg viewBox="0 0 48 48"><rect x="4" y="8" width="30" height="22" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 36h12M20 30v6" stroke="currentColor" stroke-width="3"/><circle cx="38" cy="22" r="5" fill="currentColor"/><path d="M30 42c0-6 4-10 8-10s8 4 8 10z" fill="currentColor"/></svg>'],
+ ['Internet','<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="19"/><ellipse cx="24" cy="24" rx="8" ry="19"/><path d="M5 24h38M8 14h32M8 34h32"/></svg>'],
+ ['Web server (host)','<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><rect x="8" y="6" width="32" height="10" rx="2"/><rect x="8" y="19" width="32" height="10" rx="2"/><rect x="8" y="32" width="32" height="10" rx="2"/><circle cx="14" cy="11" r="1.5" fill="currentColor"/><circle cx="14" cy="24" r="1.5" fill="currentColor"/><circle cx="14" cy="37" r="1.5" fill="currentColor"/></svg>'],
+ ['Website files','<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><path d="M10 6h20l8 8v28H10z"/><path d="M30 6v8h8"/><path d="M16 24h16M16 31h16M16 38h10"/></svg>']];
+const FCAP=[
+ {ar:'جاهز. دوس «افتح الموقع» عشان تشوف إيه اللي بيحصل لما تكتب لينك.',en:'Ready. Press "Open the website" to see what happens when you type a link.'},
+ {ar:'1. انت (Client) بتكتب العنوان في المتصفح وبتدوس Enter.',en:'1. You (the client) type the address in the browser and press Enter.'},
+ {ar:'2. الطلب بيسافر عبر الإنترنت لحد السيرفر اللي عليه الموقع.',en:'2. The request travels across the internet to the server that hosts the site.'},
+ {ar:'3. السيرفر (الاستضافة) بيستقبل الطلب ويدوّر على ملفات الموقع.',en:'3. The server (the host) receives the request and looks up the site\'s files.'},
+ {ar:'4. ملفات الموقع (HTML و CSS و JS والصور) بتتبعت.',en:'4. The site\'s files (HTML, CSS, JS and images) are sent.'},
+ {ar:'5. الملفات رجعت لمتصفحك، والمتصفح بيرسمها لك كصفحة. ده كله في أقل من ثانية!',en:'5. The files are back in your browser, which draws them as a page. All in under a second!'}];
+let fStep=0,fTimer=null;
+function renderFlow(){$('flow').innerHTML=FN.map((n,i)=>(i?'<span class="arrow'+(fStep>i?' on':'')+'" aria-hidden="true">→</span>':'')+'<div class="node'+((fStep===i+1)||(fStep===5&&i===0)?' on':'')+'">'+n[1]+'<span>'+n[0]+'</span></div>').join('');$('flowCap').textContent=tr(FCAP[fStep]);}
+function stepFlow(){fStep=fStep>=5?1:fStep+1;renderFlow();}
+$('flowStep').addEventListener('click',()=>{clearInterval(fTimer);stepFlow();});
+$('flowGo').addEventListener('click',()=>{clearInterval(fTimer);fStep=0;stepFlow();fTimer=setInterval(()=>{if(fStep>=5){clearInterval(fTimer);return;}stepFlow();},1300);});
+
+/* ---------- part 5: card sorting + task flow ---------- */
+const CARDS=[{k:'pass',ar:'تغيير كلمة السر',en:'Change password'},{k:'photo',ar:'صورة البروفايل',en:'Profile photo'},{k:'notif',ar:'الإشعارات',en:'Notifications'},{k:'hist',ar:'طلباتي القديمة',en:'Order history'},{k:'lang',ar:'لغة التطبيق',en:'App language'},{k:'addr',ar:'العناوين المحفوظة',en:'Saved addresses'},{k:'dark',ar:'الوضع الليلي',en:'Dark mode'},{k:'track',ar:'تتبّع الطلب',en:'Track order'},{k:'pay',ar:'طرق الدفع',en:'Payment methods'}];
+const CG=[{k:'profile',ar:'الملف الشخصي',en:'Profile'},{k:'settings',ar:'الإعدادات',en:'Settings'},{k:'orders',ar:'الطلبات',en:'Orders'}];
+let csMode='closed';
+function csGroups(){return csMode==='closed'?CG.map(g=>({k:g.k,n:tr(g)})):(S.cs.groups||[]).map((n,i)=>({k:'g'+i,n:n}));}
+function renderCS(){
+  document.querySelectorAll('#csTabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===csMode));
+  $('csAdd').hidden=csMode!=='open';
+  $('csHint').textContent=csMode==='closed'?(LANG==='ar'?'المجموعات جاهزة بأسماء محددة مسبقًا. حط كل ميزة في مجموعتها.':'The groups are predefined. Put each feature in its group.'):(LANG==='ar'?'انت اللي بتعمل المجموعات وبتسمّيها. ضيف مجموعات بأسماء من دماغك، وبعدين وزّع الميزات.':'You create and name the groups. Add groups in your own words, then sort the features.');
+  const G=csGroups(),A=S.cs[csMode]||{};
+  $('csList').innerHTML=CARDS.map(c=>'<div class="cs-row"><span>'+esc(tr(c))+'</span><select data-c="'+c.k+'" aria-label="'+esc(tr(c))+'"><option value="">'+(LANG==='ar'?'— اختار مجموعة —':'— pick a group —')+'</option>'+G.map(g=>'<option value="'+g.k+'"'+(A[c.k]===g.k?' selected':'')+'>'+esc(g.n)+'</option>').join('')+'</select></div>').join('');
+  $('csGroups').innerHTML=G.length?G.map(g=>{const items=CARDS.filter(c=>A[c.k]===g.k);return '<div class="cs-g"><b>'+esc(g.n)+' <span class="lat" style="color:var(--muted);font-weight:500">('+items.length+')</span></b>'+(items.map(c=>'<span>'+esc(tr(c))+'</span>').join('')||'<small style="color:var(--muted)">'+(LANG==='ar'?'فاضية':'Empty')+'</small>')+'</div>';}).join(''):'<div class="cs-g"><small>'+(LANG==='ar'?'لسه ما عملتش مجموعات. اكتب اسم مجموعة فوق.':'No groups yet. Type a group name above.')+'</small></div>';
+}
+$('csTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;csMode=b.dataset.m;renderCS();});
+$('csList').addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;S.cs[csMode]=S.cs[csMode]||{};S.cs[csMode][s.dataset.c]=s.value;save();renderCS();});
+function addGroup(){const v=$('csNew').value.trim();if(!v)return;S.cs.groups=S.cs.groups||[];if(S.cs.groups.length>=8)return;S.cs.groups.push(v.slice(0,30));$('csNew').value='';save();renderCS();}
+$('csAddBtn').addEventListener('click',addGroup);$('csNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addGroup();}});
+const TF=[{ar:'البحث عن المنتج',en:'Search for the product'},{ar:'إضافته للسلة',en:'Add it to the cart'},{ar:'الدفع',en:'Pay'},{ar:'تأكيد الطلب',en:'Confirm the order'}];
+let tfOrder=shuffle([0,1,2,3]);if(tfOrder.join()==='0,1,2,3')tfOrder=[2,0,3,1];
+function renderTF(){$('tfList').className='order';$('tfList').innerHTML=tfOrder.map((k,i)=>'<li><span>'+esc(tr(TF[k]))+'</span><button type="button" data-i="'+i+'" data-d="-1" aria-label="up"'+(i===0?' disabled':'')+'>↑</button><button type="button" data-i="'+i+'" data-d="1" aria-label="down"'+(i===tfOrder.length-1?' disabled':'')+'>↓</button></li>').join('');}
+$('tfList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,j=i+(+b.dataset.d);if(j<0||j>=tfOrder.length)return;[tfOrder[i],tfOrder[j]]=[tfOrder[j],tfOrder[i]];$('tfOut').textContent='';renderTF();});
+$('tfCheck').addEventListener('click',()=>{const ok=tfOrder.join()==='0,1,2,3',o=$('tfOut');o.className='score '+(ok?'pass':'fail');o.textContent=ok?(LANG==='ar'?'✓ ترتيب صح: ده الـ Task flow':'✓ Right: that\'s the task flow'):(LANG==='ar'?'لسه، فكّر: هتدفع قبل ما تختار المنتج؟':'Not yet. Would you pay before picking the product?');if(ok)$('tfList').classList.add('right');});
+$('tfShuffle').addEventListener('click',()=>{tfOrder=shuffle([0,1,2,3]);$('tfOut').textContent='';renderTF();});
+
+/* ---------- part 6: glossary ---------- */
+const GL=[
+ ['User Flow','المسار أو الخطوات اللي بيتبعها المستخدم جوه المنتج للوصول لهدف معيّن.','The path or steps a user follows inside a product to reach a goal.'],
+ ['Wireframe','نموذج مبدئي بسيط بيوضّح هيكل الصفحات والعناصر الأساسية من غير تفاصيل تصميمية.','A simple early model showing page structure and key elements without design detail.'],
+ ['Low Fidelity','تصميم بسيط جدًا لعرض الأفكار (أبيض وأسود أو رسومات يدوية).','A very simple design to show ideas (black and white or hand-drawn).'],
+ ['High Fidelity','تصميم تفصيلي بيشبه المنتج النهائي.','A detailed design that looks like the final product.'],
+ ['Android','نظام تشغيل للموبايل من تطوير جوجل، وبيشتغل على أجهزة شركات كتير.','Google\'s phone operating system, running on many manufacturers\' devices.'],
+ ['iOS','نظام تشغيل من تطوير آبل، بيشتغل على أجهزة آيفون وآيباد.','Apple\'s operating system for iPhone and iPad.'],
+ ['Usability','مدى سهولة وفعالية استخدام المنتج لتحقيق هدف معيّن.','How easily and effectively a product can be used to reach a goal.'],
+ ['CX (Customer Experience)','التجربة الكاملة اللي بيمر بيها العميل مع الشركة أو العلامة التجارية، وبتشمل كل نقاط التفاعل.','The customer\'s whole experience with a company or brand, across every touchpoint.'],
+ ['UI vs. UX Design','UI: تصميم الواجهة البصرية (ألوان، أزرار، أيقونات، تخطيط). UX: تجربة المستخدم الكاملة مع المنتج (سهولة الاستخدام، رضا المستخدم، الانسيابية).','UI: the visual interface (colours, buttons, icons, layout). UX: the whole experience with the product (ease of use, satisfaction, flow).'],
+ ['Card Sorting','طريقة بحث مستخدمين لترتيب وتصنيف المعلومات بحيث تعكس التنظيم العقلي للمستخدم، وبتستخدم لتحسين هيكلة المحتوى.','A user research method for grouping information the way users think, used to improve content structure.'],
+ ['HTML','لغة ترميز بتستخدم لبناء هيكل صفحات الويب.','A markup language used to build the structure of web pages.'],
+ ['CSS','لغة تنسيق بتستخدم لتصميم وتنسيق مظهر صفحات الويب.','A style language used to design how web pages look.'],
+ ['Bug','خطأ أو خلل في البرنامج أو النظام بيؤدي لعمل غير صحيح أو نتايج غير متوقعة.','An error or flaw in a program or system that causes wrong behaviour or unexpected results.'],
+ ['User Interview','مقابلة مع المستخدمين لفهم احتياجاتهم وتجاربهم وآرائهم عن المنتج.','An interview with users to understand their needs, experiences and views of the product.'],
+ ['Survey','استبيان بيجمع بيانات من مجموعة من الأشخاص لفهم آرائهم أو سلوكهم.','A questionnaire that collects data from a group of people to understand their views or behaviour.'],
+ ['Quantitative Research','أبحاث بتعتمد على البيانات الرقمية والإحصائيات لقياس السلوكيات.','Research based on numbers and statistics to measure behaviour.'],
+ ['Qualitative Research','أبحاث بتعتمد على الملاحظات والتجارب لفهم دوافع وسلوكيات المستخدمين.','Research based on observation and experience to understand users\' motives and behaviour.'],
+ ['Server','جهاز أو برنامج بيقدّم خدمات أو بيانات لأجهزة تانية (Clients) عبر الشبكة.','A device or program that provides services or data to other devices (clients) over a network.'],
+ ['Prototype','نموذج تجريبي للمنتج بيستخدم لاختبار الفكرة والتصميم قبل التطوير الفعلي. ممكن يكون تفاعلي أو ثابت.','A trial model used to test the idea and design before real development. It can be interactive or static.'],
+ ['Responsive','قدرة التصميم على التكيّف مع أحجام الشاشات والأجهزة المختلفة (كمبيوتر، تابلت، موبايل) مع الحفاظ على سهولة الاستخدام.','A design\'s ability to adapt to different screens and devices (desktop, tablet, phone) while staying easy to use.'],
+ ['Sketching','رسم مبدئي يدوي أو رقمي لتوضيح فكرة التصميم أو تخطيط العناصر قبل تنفيذها.','An early hand or digital drawing to explain a design idea or lay out elements before building.'],
+ ['User Experience (UX)','التجربة الكاملة اللي بيعيشها المستخدم أثناء التفاعل مع المنتج، بما في ذلك سهولة الاستخدام، رضا المستخدم، وسلاسة التفاعل.','The whole experience a user has while interacting with a product, including ease of use, satisfaction and smooth interaction.'],
+ ['User Interface (UI)','العناصر البصرية اللي بيتفاعل معاها المستخدم، زي الأزرار، الأيقونات، القوايم، والألوان.','The visual elements a user interacts with, such as buttons, icons, menus and colours.'],
+ ['MVP (Minimum Viable Product)','نسخة أولية من المنتج فيها أقل عدد من المزايا الأساسية اللي تسمح بإطلاقه للسوق وجمع آراء المستخدمين بسرعة لتطويره لاحقًا.','An early version with the fewest core features needed to launch and quickly gather user feedback for later development.'],
+ ['Accessibility','قدرة جميع الأشخاص، بما في ذلك ذوي الإعاقة، على استخدام المنتج أو الخدمة بسهولة. أمثلة: نص بديل للصور (Alt text)، دعم قارئات الشاشة، ألوان بتباين واضح، التنقل بلوحة المفاتيح.','Everyone, including people with disabilities, can use the product easily. Examples: alt text for images, screen-reader support, clear colour contrast, keyboard navigation.'],
+ ['UI Developer','مبرمج بيركز على تنفيذ تصميم واجهة المستخدم بلغات زي HTML و CSS و JavaScript، عشان التصميم يظهر ويشتغل زي ما هو مقصود.','A developer who builds the interface design with HTML, CSS and JavaScript so it looks and works as intended.'],
+ ['Open Card Sorting','المستخدمين بيرتّبوا البطاقات في مجموعات بيختاروا أسماءها بنفسهم. مثال: نديهم بطاقات بميزات تطبيق ونسيبلهم حرية تقسيمها وتسميتها.','Users group cards into groups they name themselves. Example: give users app-feature cards and let them group and name them freely.'],
+ ['Closed Card Sorting','المستخدمين بيرتّبوا البطاقات جوه مجموعات محددة مسبقًا بأسماء جاهزة. مثال: نجبرهم يحطوا الميزات تحت «الملف الشخصي» أو «الإعدادات».','Users sort cards into predefined, named groups. Example: features must go under "Profile" or "Settings".'],
+ ['Task Flow','تسلسل الخطوات اللي بيعملها المستخدم لإتمام مهمة محددة جوه المنتج. مثال: البحث عن المنتج ← إضافته للسلة ← الدفع ← تأكيد الطلب.','The sequence of steps a user takes to finish one task. Example: search → add to cart → pay → confirm order.']
+];
+function renderGL(){const q=($('glSearch').value||'').trim().toLowerCase();let n=0;
+  $('glList').innerHTML=GL.map((g,i)=>{if(q&&!(g[0]+' '+g[1]+' '+g[2]).toLowerCase().includes(q))return '';n++;const k=!!S.known[i];
+    return '<div class="term'+(k?' known':'')+'"><span class="en">'+esc(g[0])+'</span><p>'+esc(LANG==='ar'?g[1]:g[2])+'</p><label><input type="checkbox" data-gi="'+i+'"'+(k?' checked':'')+'> '+(LANG==='ar'?'حفظته':'I know this')+'</label></div>';}).join('')||'<p style="color:var(--muted)">'+(LANG==='ar'?'مفيش نتايج.':'No results.')+'</p>';
+  const kn=Object.values(S.known).filter(Boolean).length;$('glCount').textContent=(LANG==='ar'?'حفظت ':'Known ')+kn+' / '+GL.length;}
+$('glSearch').addEventListener('input',renderGL);
+$('glList').addEventListener('change',e=>{const c=e.target.closest('input[data-gi]');if(!c)return;S.known[c.dataset.gi]=c.checked;save();c.closest('.term').classList.toggle('known',c.checked);const kn=Object.values(S.known).filter(Boolean).length;$('glCount').textContent=(LANG==='ar'?'حفظت ':'Known ')+kn+' / '+GL.length;});
+let fi=0,fFlipped=false;
+function renderFlash(){const g=GL[fi];$('flash').innerHTML=fFlipped?'<p style="font-size:1.1rem;max-width:50ch">'+esc(LANG==='ar'?g[1]:g[2])+'</p>':'<span class="en">'+esc(g[0])+'</span>';$('fPos').textContent=(fi+1)+' / '+GL.length;}
+function flip(){fFlipped=!fFlipped;renderFlash();}
+$('flash').addEventListener('click',flip);$('flash').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+$('fFlip').addEventListener('click',flip);
+$('fNext').addEventListener('click',()=>{fi=(fi+1)%GL.length;fFlipped=false;renderFlash();});
+$('fPrev').addEventListener('click',()=>{fi=(fi-1+GL.length)%GL.length;fFlipped=false;renderFlash();});
+
+/* ---------- shared data (db) ---------- */
+let db=null,uid=null,isOwner=false,readOnly=false,assets=null;
+function writeVote(coll,data){if(!db||!uid||readOnly)return;db.doc(coll+'/'+uid).set(Object.assign({},data,{at:new Date().toISOString()})).catch(e=>{if(e&&e.code==='invalid_argument')readOnly=true;});}
+
+/* intro form */
+const IM={name:{ar:'اكتب اسمك الأول.',en:'Please enter your name.'},grp:{ar:'اختار فئتك A أو B أو C.',en:'Please pick group A, B or C.'},
+ local:{ar:'اتحفظ على جهازك بس. عشان يوصل للمحاضر افتح الكورس من الرابط الرسمي وانت مسجل دخول.',en:'Saved on this device only. To send it to your instructor, open the course from its official link while signed in.'},
+ ro:{ar:'حسابك على الصفحة دي للعرض بس. اطلب من المحاضر صلاحية Contributor عشان تقدر تبعت.',en:'Your access is view-only. Ask your instructor for Contributor access to send this.'},
+ saving:{ar:'بيتبعت…',en:'Sending…'},sent:{ar:'اتبعت للمحاضر ✓ أهلًا بيك!',en:'Sent to your instructor ✓ Welcome!'},err:{ar:'ما اتبعتش، جرّب تاني بعد شوية.',en:'Not sent. Please try again shortly.'},
+ update:{ar:'حدّث بياناتي',en:'Update my card'},send:{ar:'ابعت للمحاضر',en:'Send to instructor'},offline:{ar:'وضع بدون اتصال',en:'Offline mode'},signin:{ar:'سجّل دخول عشان تبعت',en:'Sign in to send'},viewonly:{ar:'عرض فقط',en:'View only'}};
+const LKEY='darbna-uiux-intro-draft';let hasIntro=false,introRows=[],imKey=null,imCls='',modeKey=null;
+function readIntro(){return{name:$('in-name').value.trim(),college:$('in-college').value.trim(),hobbies:$('in-hobbies').value.trim(),know:$('in-know').value.trim(),grp:(document.querySelector('input[name=grp]:checked')||{}).value||''};}
+function fillIntro(d){if(!d)return;$('in-name').value=d.name||'';$('in-college').value=d.college||'';$('in-hobbies').value=d.hobbies||'';$('in-know').value=d.know||'';document.querySelectorAll('input[name=grp]').forEach(r=>r.checked=r.value===d.grp);}
+function setIM(k,c){imKey=k;imCls=c||'';$('introMsg').textContent=k?tr(IM[k]):'';$('introMsg').className='form-msg '+imCls;}
+function setMode(k){modeKey=k;$('introMode').textContent=k?tr(IM[k]):'';}
+try{fillIntro(JSON.parse(localStorage.getItem(LKEY)||'null'));}catch(e){}
+$('introForm').addEventListener('input',()=>{try{localStorage.setItem(LKEY,JSON.stringify(readIntro()));}catch(e){}});
+$('introForm').addEventListener('submit',async e=>{e.preventDefault();const d=readIntro();
+  if(!d.name){setIM('name','err');$('in-name').focus();return;} if(!d.grp){setIM('grp','err');return;}
+  if(!db||!uid){try{localStorage.setItem(LKEY,JSON.stringify(d));}catch(e){}setIM('local','ok');return;}
+  if(readOnly){setIM('ro','err');return;}
+  $('introSave').disabled=true;setIM('saving');
+  try{await db.doc('intros/'+uid).set(Object.assign({},d,{at:new Date().toISOString()}));hasIntro=true;setIM('sent','ok');$('introSave').textContent=tr(IM.update);}
+  catch(err){if(err&&err.code==='invalid_argument'){readOnly=true;setIM('ro','err');}else setIM('err','err');}
+  finally{$('introSave').disabled=false;}});
+function renderAdmin(){if(!isOwner)return;$('adminPanel').hidden=false;$('adminCount').textContent=introRows.length;
+  const gc=$('gcols');gc.innerHTML='';['A','B','C'].forEach(g=>{const col=document.createElement('div');col.className='gcol';const b=document.createElement('b');const list=introRows.filter(r=>r.grp===g);b.textContent=g+' · '+list.length;const ul=document.createElement('ul');
+    list.forEach(r=>{const li=document.createElement('li');li.textContent=r.name||'—';ul.append(li);});col.append(b,ul);gc.append(col);});
+  const body=$('adminRows');body.innerHTML='';
+  if(!introRows.length){const tr0=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent=LANG==='ar'?'لسه محدش بعت التعارف.':'No introductions yet.';tr0.append(td);body.append(tr0);}
+  introRows.slice().sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))).forEach(r=>{const row=document.createElement('tr');[r.name,r.college,r.hobbies,r.know,r.grp].forEach(v=>{const td=document.createElement('td');td.textContent=v==null?'':String(v);row.append(td);});body.append(row);});}
+
+/* ask the instructor */
+const QM={empty:{ar:'اكتب سؤالك الأول.',en:'Please write your question first.'},sending:{ar:'بيتبعت…',en:'Sending…'},sent:{ar:'اتبعت للمحاضر ✓',en:'Sent to your instructor ✓'},
+ local:{ar:'اتحفظ على جهازك بس. افتح الكورس من الرابط الرسمي وانت مسجل دخول عشان يوصل.',en:'Saved on this device only. Open the course from its official link while signed in to send it.'},
+ ro:{ar:'حسابك للعرض بس. اطلب من المحاضر صلاحية Contributor.',en:'Your access is view-only. Ask your instructor for Contributor access.'},err:{ar:'ما اتبعتش، جرّب تاني.',en:'Not sent. Please try again.'},
+ mine:{ar:'أسئلتك على الجزء ده',en:'Your questions on this part'},none:{ar:'لسه مفيش أسئلة على الجزء ده.',en:'No questions on this part yet.'}};
+let myQ={name:'',items:[]},allQ=[];
+function fmtDate(s){try{return new Date(s).toLocaleString(LANG==='ar'?'ar-EG':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}catch(e){return '';}}
+function buildAsks(){document.querySelectorAll('.ask[data-p]').forEach(box=>{
+  box.innerHTML='<div class="sec-title"><h3>'+(LANG==='ar'?'عندك سؤال؟ اسأل المحاضر':'Have a question? Ask the instructor')+'</h3><span class="meta">🔒 '+(LANG==='ar'?'سؤالك بيوصل للمحاضر بس':'Only your instructor sees it')+'</span></div>'+
+   '<form class="form-grid" novalidate><div class="fld"><label for="an-'+box.dataset.p+'">'+(LANG==='ar'?'اسمك':'Your name')+'</label><input type="text" class="ask-name" id="an-'+box.dataset.p+'" maxlength="80"></div>'+
+   '<div class="fld wide"><label for="at-'+box.dataset.p+'">'+(LANG==='ar'?'سؤالك':'Your question')+'</label><textarea class="ask-text" id="at-'+box.dataset.p+'" maxlength="1000"></textarea></div>'+
+   '<div class="btns" style="grid-column:1/-1"><button type="submit" class="btn">'+(LANG==='ar'?'ابعت السؤال':'Send question')+'</button><span class="form-msg" aria-live="polite"></span></div></form><div class="my-qs"></div>'+
+   '<div class="ask-admin admin" hidden><span class="badge">'+(LANG==='ar'?'أسئلة الطلبة على الجزء ده':'Student questions on this part')+' · <span class="cnt lat"></span></span><div class="aq-list my-qs"></div></div>';
+  const f=box.querySelector('form'),msg=box.querySelector('.form-msg');const set=(k,c)=>{msg.textContent=tr(QM[k]);msg.className='form-msg '+(c||'');};
+  f.addEventListener('submit',async e=>{e.preventDefault();const p=box.dataset.p,text=box.querySelector('.ask-text').value.trim(),name=box.querySelector('.ask-name').value.trim();
+    if(!text){set('empty','err');return;}const item={p:p,text:text,at:new Date().toISOString()};
+    if(!db||!uid){(S.asks[p]=S.asks[p]||[]).push(item);save();box.querySelector('.ask-text').value='';set('local','ok');renderAsk(box);return;}
+    if(readOnly){set('ro','err');return;}
+    set('sending');const btn=f.querySelector('button');btn.disabled=true;const next={name:name||myQ.name||'',items:myQ.items.concat([item]).slice(-200)};
+    try{await db.doc('questions/'+uid).set(next);myQ=next;box.querySelector('.ask-text').value='';set('sent','ok');renderAsks();}
+    catch(err){if(err&&err.code==='invalid_argument'){readOnly=true;set('ro','err');}else set('err','err');}finally{btn.disabled=false;}});
+  renderAsk(box);});}
+function renderAsk(box){const p=box.dataset.p,list=box.querySelector('.my-qs');list.innerHTML='';
+  const mine=((db&&uid)?myQ.items:(S.asks[p]||[])).filter(x=>x.p===p);
+  if(mine.length){const h=document.createElement('small');h.style.color='var(--muted)';h.textContent=tr(QM.mine);list.append(h);
+    mine.slice().reverse().forEach(x=>{const d=document.createElement('div');d.className='mq';const s=document.createElement('small');s.textContent=fmtDate(x.at);const t=document.createElement('div');t.textContent=x.text;d.append(s,t);list.append(d);});}
+  const nm=box.querySelector('.ask-name');if(!nm.value)nm.value=myQ.name||$('in-name').value||'';
+  const ad=box.querySelector('.ask-admin');if(isOwner){ad.hidden=false;const rows=[];allQ.forEach(u=>(Array.isArray(u.items)?u.items:[]).forEach(it=>{if(it&&it.p===p)rows.push({name:u.name,text:it.text,at:it.at});}));
+    rows.sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));ad.querySelector('.cnt').textContent=rows.length;const L2=ad.querySelector('.aq-list');L2.innerHTML='';
+    if(!rows.length){const e=document.createElement('p');e.style.color='var(--muted)';e.textContent=tr(QM.none);L2.append(e);}
+    rows.forEach(r=>{const d=document.createElement('div');d.className='aq';const b=document.createElement('b');b.textContent=r.name||'—';const s=document.createElement('small');s.textContent=fmtDate(r.at);const t=document.createElement('p');t.textContent=r.text==null?'':String(r.text);d.append(b,s,t);L2.append(d);});}}
+function renderAsks(){document.querySelectorAll('.ask[data-p]').forEach(renderAsk);}
+
+/* innovation task */
+let hwSteps=[],hwPhoto=null,hwFile=null,hwRows=[];
+const HM={need:{ar:'اكتب اسمك ووصف الفكرة والمشكلة الأول.',en:'Please fill in your name, the idea and the problem.'},steps:{ar:'ضيف خطوتين على الأقل في الـ User Flow.',en:'Add at least two user-flow steps.'},
+ local:{ar:'اتحفظت على جهازك واتحسبتلك في التقدّم. عشان توصل للمحاضر افتح الكورس من الرابط الرسمي وانت مسجل دخول.',en:'Saved on this device and counted in your progress. To send it to your instructor, open the course from its official link while signed in.'},
+ up:{ar:'بيرفع الصورة…',en:'Uploading photo…'},sending:{ar:'بيتبعت…',en:'Sending…'},sent:{ar:'اتسلّمت ✓ برافو عليك!',en:'Handed in ✓ Well done!'},
+ noimg:{ar:'الصورة ما اترفعتش (رفع الصور مش متاح لحسابك هنا)، بس باقي المهمة اتبعت. ابعت الصورة للمحاضر في الجروب.',en:'The photo was not uploaded (uploads aren\'t available for your account here), but the rest was sent. Share the photo with your instructor in the group.'},
+ ro:{ar:'حسابك للعرض بس. اطلب من المحاضر صلاحية Contributor.',en:'Your access is view-only. Ask your instructor for Contributor access.'},err:{ar:'ما اتبعتش، جرّب تاني.',en:'Not sent. Please try again.'},big:{ar:'الصورة أكبر من 8 ميجا، صغّرها وجرب تاني.',en:'The photo is over 8 MB. Make it smaller and try again.'}};
+let hmKey=null,hmCls='';
+function setHM(k,c){hmKey=k;hmCls=c||'';$('hwMsg').textContent=tr(HM[k]);$('hwMsg').className='form-msg '+(c||'');}
+function hwDraft(){return{name:$('hw-name').value,app:$('hw-app').value,idea:$('hw-idea').value,problem:$('hw-problem').value,steps:hwSteps.slice()};}
+function saveHwDraft(){S.hwDraft=hwDraft();save();}
+function renderSteps(){const box=$('hwSteps');box.innerHTML='';
+  hwSteps.forEach((s,i)=>{const r=document.createElement('div');r.className='step';const n=document.createElement('span');n.className='i';n.textContent=i+1;
+    const inp=document.createElement('input');inp.type='text';inp.maxLength=80;inp.value=s;inp.setAttribute('aria-label','Step '+(i+1));inp.placeholder=LANG==='ar'?(i===0?'مثلًا: يفتح التطبيق':'الخطوة '+(i+1)):(i===0?'e.g. Opens the app':'Step '+(i+1));
+    inp.style.cssText='font:500 1rem var(--font-body);border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:9px 12px;min-height:44px;width:100%';
+    inp.addEventListener('input',()=>{hwSteps[i]=inp.value;saveHwDraft();renderMap();});
+    const del=document.createElement('button');del.type='button';del.textContent='✕';del.setAttribute('aria-label','Remove step '+(i+1));del.addEventListener('click',()=>{hwSteps.splice(i,1);saveHwDraft();renderSteps();});
+    r.append(n,inp,del);box.append(r);});
+  renderMap();}
+function renderMap(){const st=hwSteps.map(s=>s.trim()).filter(Boolean),arrow=LANG==='ar'?'←':'→';
+  $('hwMap').innerHTML='<span class="fm term-end">'+(LANG==='ar'?'البداية':'Start')+'</span>'+st.map(s=>'<span class="fm-ar">'+arrow+'</span><span class="fm">'+esc(s)+'</span>').join('')+'<span class="fm-ar">'+arrow+'</span><span class="fm term-end">'+(LANG==='ar'?'الهدف ✓':'Goal ✓')+'</span>';}
+$('hwAddStep').addEventListener('click',()=>{if(hwSteps.length>=12)return;hwSteps.push('');saveHwDraft();renderSteps();const ins=$('hwSteps').querySelectorAll('input');if(ins.length)ins[ins.length-1].focus();});
+['hw-name','hw-app','hw-idea','hw-problem'].forEach(i=>$(i).addEventListener('input',saveHwDraft));
+$('hw-photo').addEventListener('change',()=>{const f=$('hw-photo').files[0];hwFile=null;$('hwPreview').hidden=true;if(!f)return;
+  if(f.size>8*1024*1024){$('hwPhotoMsg').textContent=tr(HM.big);$('hw-photo').value='';return;}
+  hwFile=f;$('hwPhotoMsg').textContent=f.name;const u=URL.createObjectURL(f);$('hwPreview').src=u;$('hwPreview').hidden=false;});
+$('hwForm').addEventListener('submit',async e=>{e.preventDefault();const d=hwDraft();d.steps=d.steps.map(s=>s.trim()).filter(Boolean);
+  if(!d.name.trim()||!d.idea.trim()||!d.problem.trim()){setHM('need','err');return;} if(d.steps.length<2){setHM('steps','err');return;}
+  if(!db||!uid){S.hw={at:new Date().toISOString(),local:true};save();updateProgress();setHM('local','ok');return;}
+  if(readOnly){setHM('ro','err');return;}
+  $('hwSave').disabled=true;let photo=hwPhoto,imgFail=false;
+  try{
+    if(hwFile){if(assets){setHM('up');try{const r=await assets.upload(hwFile);photo={id:r.id,url:r.url};hwPhoto=photo;hwFile=null;}catch(er){imgFail=true;}}else imgFail=true;}
+    setHM('sending');
+    await db.doc('homework/'+uid).set({name:d.name.trim(),app:d.app.trim(),idea:d.idea.trim(),problem:d.problem.trim(),steps:d.steps,photo:photo||null,at:new Date().toISOString()});
+    S.hw={at:new Date().toISOString()};save();updateProgress();setHM(imgFail?'noimg':'sent',imgFail?'err':'ok');
+  }catch(err){if(err&&err.code==='invalid_argument'){readOnly=true;setHM('ro','err');}else setHM('err','err');}
+  finally{$('hwSave').disabled=false;}});
+function imgUrl(p){if(!p)return '';if(typeof p.url==='string'&&(p.url.startsWith('/_blob/')||p.url.startsWith('https://')))return p.url;if(typeof p.id==='string'&&/^[\w-]+$/.test(p.id))return '/_blob/'+p.id;return '';}
+function renderHwAdmin(){if(!isOwner)return;$('hwAdmin').hidden=false;const box=$('hwList');box.innerHTML='';
+  if(!hwRows.length){const p=document.createElement('p');p.style.color='var(--muted)';p.textContent=LANG==='ar'?'لسه محدش سلّم.':'No submissions yet.';box.append(p);return;}
+  hwRows.slice().sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))).forEach(r=>{const c=document.createElement('div');c.className='hw';
+    const h=document.createElement('b');h.textContent=(r.name||'—')+(r.app?' · '+r.app:'');c.append(h);
+    [['💡',r.idea],['🎯',r.problem]].forEach(([ic,t])=>{const p=document.createElement('p');p.textContent=ic+' '+(t==null?'':String(t));c.append(p);});
+    if(Array.isArray(r.steps)){const p=document.createElement('p');p.textContent='🧭 '+r.steps.map(String).join(LANG==='ar'?' ← ':' → ');c.append(p);}
+    const u=imgUrl(r.photo);if(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';const im=document.createElement('img');im.src=u;im.alt='User flow';a.append(im);c.append(a);}
+    const s=document.createElement('small');s.style.color='var(--muted)';s.textContent=fmtDate(r.at);c.append(s);box.append(c);});}
+function loadHwDraft(){const d=S.hwDraft;if(d){$('hw-name').value=d.name||'';$('hw-app').value=d.app||'';$('hw-idea').value=d.idea||'';$('hw-problem').value=d.problem||'';hwSteps=Array.isArray(d.steps)?d.steps.slice(0,12):[];}
+  if(!hwSteps.length)hwSteps=['','','',''];}
+
+/* connect */
+(async()=>{const c=window.claude;if(!c||!c.use){setMode('offline');return;}
+  const [d,u]=await Promise.all([c.use('db'),c.use('user')]);if(!d||!u){setMode('signin');return;}
+  db=d;try{uid=await u.id();}catch(e){uid=null;}try{isOwner=await u.isOwner();}catch(e){isOwner=false;}
+  try{const w=await u.can('data.write');if(w===false&&!isOwner){readOnly=true;setMode('viewonly');}else setMode(null);}catch(e){setMode(null);}
+  try{assets=await c.use('assets');}catch(e){assets=null;}
+  if(uid){
+    try{const s=await db.doc('intros/'+uid).get();if(s.exists){hasIntro=true;fillIntro(s.data());$('introSave').textContent=tr(IM.update);}}catch(e){}
+    try{const s=await db.doc('questions/'+uid).get();if(s.exists){const v=s.data()||{};myQ={name:typeof v.name==='string'?v.name:'',items:Array.isArray(v.items)?v.items:[]};}}catch(e){}
+    try{const s=await db.doc('homework/'+uid).get();if(s.exists){const v=s.data()||{};if(!S.hw){S.hw={at:v.at||''};save();updateProgress();}if(v.photo)hwPhoto=v.photo;}}catch(e){}
+  }
+  renderAsks();
+  ['ketchup','products'].forEach(id=>{db.collection('poll-'+id).onSnapshot(snap=>{const cnt={};snap.docs.forEach(x=>{if(x.exists===false)return;const v=x.data()||{};
+      if(id==='ketchup'){if(v.v==='glass'||v.v==='squeeze')cnt[v.v]=(cnt[v.v]||0)+1;if(x.id===uid&&!S.polls.ketchup&&(v.v==='glass'||v.v==='squeeze')){S.polls.ketchup=v.v;save();}}
+      else if(v.votes&&typeof v.votes==='object'){PRODS.forEach(p=>{const k=v.votes[p.id];if(k==='good'||k==='bad'){cnt[p.id]=cnt[p.id]||{good:0,bad:0};cnt[p.id][k]++;}});}});
+    PC[id]=cnt;id==='ketchup'?renderKetchup():renderProds();},()=>{});});
+  if(isOwner){
+    db.collection('intros').onSnapshot(snap=>{introRows=snap.docs.filter(x=>x.exists!==false).map(x=>x.data()||{});renderAdmin();},()=>{});
+    db.collection('questions').onSnapshot(snap=>{allQ=snap.docs.filter(x=>x.exists!==false).map(x=>x.data()||{});renderAsks();},()=>{});
+    db.collection('homework').onSnapshot(snap=>{hwRows=snap.docs.filter(x=>x.exists!==false).map(x=>x.data()||{});renderHwAdmin();},()=>{});
+    renderAdmin();renderHwAdmin();
+  }
+})();
+
+/* ---------- render all language-dependent parts ---------- */
+function renderAll(){
+  renderRail();renderQuizzes();startFinal(false);renderSort();renderEx();renderKetchup();renderProds();renderDoors();renderHC();renderRate();renderFlow();renderCS();renderTF();renderGL();renderFlash();
+  buildAsks();renderSteps();renderAdmin();renderHwAdmin();updateProgress();
+  $('introSave').textContent=tr(hasIntro?IM.update:IM.send);if(imKey)setIM(imKey,imCls);if(hmKey)setHM(hmKey,hmCls);if(modeKey)setMode(modeKey);
+}
+loadHwDraft();
+current=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+applyLang();
+show(current);
+}
+</script>
+</body>
+</html>
